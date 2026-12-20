@@ -7,6 +7,7 @@
   document.addEventListener("click",e=>{
     const a=e.target.closest("a[href]");if(!a)return;
     const h=a.getAttribute("href");
+    if(a.dataset.page){e.preventDefault();parent.postMessage({ss:"nav",slug:a.dataset.page,hash:""},"*");return}
     if(/^mailto:/i.test(h)){e.preventDefault();parent.postMessage({ss:"mail",href:h},"*");return}
     if(/^https?:/i.test(h)){a.target="_blank";a.rel="noopener";return}
     const m=h.match(/^(index\.html|talent\.html)(#[\w-]*)?$/);
