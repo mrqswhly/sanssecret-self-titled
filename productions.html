@@ -266,11 +266,13 @@ footer .sitemap a{text-decoration:none}footer .sitemap a:hover{text-decoration:u
   const tc=document.getElementById("tc"),t0=performance.now();
   const tick=()=>{const f=Math.floor((performance.now()-t0)/1000*24),s=Math.floor(f/24);tc.textContent="01:"+p(Math.floor(s/60)%60)+":"+p(s%60)+":"+p(f%24);requestAnimationFrame(tick)};
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)requestAnimationFrame(tick);
-  const roll=document.getElementById("roll"),rn=document.getElementById("rn");
-  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){rn.textContent=e.target.dataset.reel;roll.classList.add("on")}})},{rootMargin:"-45% 0px -45% 0px"});
+  const roll=document.getElementById("roll"),rn=document.getElementById("rn");let inReel=false,edge={};
+  const sync=()=>roll.classList.toggle("on",inReel&&!edge.slate&&!edge.tail);
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){rn.textContent=e.target.dataset.reel;inReel=true}});sync()},{rootMargin:"-45% 0px -45% 0px"});
   document.querySelectorAll("[data-reel]").forEach(s=>io.observe(s));
-  new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)roll.classList.remove("on")})},{threshold:.4}).observe(document.querySelector(".slate"));
-  new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)roll.classList.remove("on")})},{threshold:.3}).observe(document.querySelector(".tail"));
+  const eo=new IntersectionObserver(es=>{es.forEach(e=>{edge[e.target.dataset.edge]=e.isIntersecting&&e.intersectionRatio>.15});sync()},{threshold:[0,.15,.3]});
+  document.querySelector(".slate").dataset.edge="slate";document.querySelector(".tail").dataset.edge="tail";
+  eo.observe(document.querySelector(".slate"));eo.observe(document.querySelector(".tail"));
 })();
 </script>
 </body>
