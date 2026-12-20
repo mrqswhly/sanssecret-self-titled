@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sans Secret · Talent</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://sanssecret.agency/talent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B0B0B;--paper:#EFECE6;--concrete:#B9B7B2;--smoke:#8f8c85;--red:#8A2F35;--g:"Archivo",system-ui,sans-serif;--m:"IBM Plex Mono",ui-monospace,monospace;--gut:clamp(1rem,3vw,2.5rem);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{font-size:clamp(16px,.42vw + 10px,22px)}
+html{scroll-snap-type:y proximity}
+body{background:#000;color:var(--paper);font:1rem/1.5 var(--g);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+a{color:inherit}
+.mono{font-family:var(--m);font-size:0.8125rem;letter-spacing:.04em;text-transform:uppercase}
+.title{font-family:var(--g);font-weight:800;font-stretch:118%;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+:focus-visible{outline:2px solid #C9444E;outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-snap-type:none}}
+</style>
+<script src="assets/embed.js"></script>
+</head>
+<body>
+
+<style>
+#top{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.125rem var(--gut);color:#fff;mix-blend-mode:difference}
+.wm{display:inline-flex;align-items:center;min-height:2.75rem}.wm img{height:1.25rem;width:auto;display:block}
+#top nav{display:flex;gap:0.25rem;overflow-x:auto;scrollbar-width:none}
+#top nav a{flex:none;min-height:2.75rem;display:inline-flex;align-items:center;padding:0 0.75rem;text-decoration:none;font-family:var(--m);font-size:0.8125rem;text-transform:uppercase;letter-spacing:.04em;opacity:.6}
+#top nav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:0.375rem}
+@media(max-width:600px){.wm img{height:1rem}#top{gap:0.5rem}#top nav a{padding:0 0.375rem;font-size:0.75rem}}
+</style>
+<header id="top">
+  <a class="wm" href="index.html"><img src="assets/wordmark-paper.png" alt="Sans Secret"></a>
+  <nav aria-label="Sections"><a href="index.html">Models</a><a href="talent.html" aria-current="page">Talent</a><a href="index.html#call">Open call</a></nav>
+</header>
+
+<style>
+#cast{position:relative;min-height:100svh;display:grid;align-content:end;padding:clamp(5rem,13vh,7.5rem) var(--gut) clamp(1.25rem,5vh,3.5rem);scroll-snap-align:start;overflow:hidden;background:#000}
+#castBg{position:absolute;inset:-2%;background-size:cover;background-position:center 30%;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 2.4s cubic-bezier(.2,.6,.2,1)}
+#cast.peek #castBg{opacity:.72;transform:scale(1)}
+#cast::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 68% 42%,transparent 0,rgba(0,0,0,.25) 45%,rgba(0,0,0,.8) 78%,#000 100%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.35) 38%,transparent 62%),linear-gradient(180deg,rgba(0,0,0,.6) 0,transparent 22%,transparent 70%,rgba(0,0,0,.75) 100%)}
+#cast>*:not(#castBg){position:relative;z-index:1}
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2.5rem;margin-bottom:clamp(1rem,4vh,3rem)}
+.intro p{margin:0;max-width:32.5rem;font-size:clamp(1.062rem,1.5vw,1.312rem);line-height:1.4;color:#dcd9d2}
+.intro .mono{color:var(--smoke)}
+.bill{list-style:none;margin:0;padding:0;border-top:1px solid #2a2927}
+.bill li{border-bottom:1px solid #2a2927}
+.bill button{width:100%;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:clamp(0.25rem,1.1vh,0.9rem) 0;text-align:left;transition:padding .3s,color .3s;color:#cfccc5;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+.bill button:hover,.bill button:focus-visible{color:#fff;padding-left:0.875rem}
+.bill .title{font-size:clamp(1.625rem,min(5vw,6.3vh),9rem)}
+#cast.peek .bill button:not(:hover){color:rgba(207,204,197,.55)}
+.bill .mono{color:#b3b0a9;flex:none;text-align:right;text-shadow:0 1px 10px #000,0 0 2px #000}
+@media(max-width:600px){.bill .mono{display:none}}
+</style>
+<main>
+<section id="cast" aria-labelledby="castH">
+  <div id="castBg" aria-hidden="true"></div>
+  <div class="intro">
+    <div><p class="mono" id="castH">Talent · Management</p></div>
+    <p>Actors, performers and movement artists under management, across film, television, stage and live work. The list stays short on purpose: Talent is capped at ten. Every scene rolls its own credits.</p>
+  </div>
+  <ol class="bill" id="bill"></ol>
+</section>
+
+<style>
+.scene{position:relative;height:100svh;min-height:36rem;display:grid;grid-template-rows:auto minmax(0,1fr);gap:0.875rem;scroll-snap-align:start;background:#000;padding:5.25rem var(--gut) clamp(1.25rem,4vh,2.5rem)}
+.top{display:flex;justify-content:space-between;gap:0.75rem;color:var(--smoke)}
+.top .tc{color:#e8e5de;font-variant-numeric:tabular-nums}
+.top .tc::before{content:"";display:inline-block;width:0.4375rem;height:0.4375rem;border-radius:50%;background:#C9444E;margin-right:0.5rem;vertical-align:1px;opacity:0;transition:opacity .3s}
+.scene.live .top .tc::before{opacity:1}
+.frame{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.5rem,4vw,4.5rem);min-height:0;border-top:1px solid #222;border-bottom:1px solid #222;padding:clamp(0.875rem,2.2vh,1.5rem) 0}
+.hs{margin:0;height:100%;min-height:0;display:flex;align-items:stretch}
+.hs img{height:100%;width:auto;max-width:min(44vw,40rem);object-fit:contain;display:block;background:#0d0d0d}
+.prof{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(1.25rem,3vh,2.5rem);min-height:0;min-width:0;padding:0.25rem 0}
+.pg{display:flex;flex-direction:column;gap:clamp(0.75rem,2vh,1.375rem)}
+.pg{transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.15,1)}
+.scene:not(.live) .pg{opacity:.35;transform:translateY(0.5rem)}
+.prof .kick{color:var(--smoke);margin:0}
+.prof h2{margin:0;font-size:clamp(2rem,min(4.4vw,8vh),5.75rem)}
+.prof .pbio{margin:0;max-width:40rem;font-size:clamp(0.95rem,min(1.25vw,2.2vh),1.25rem);line-height:1.5;color:#dcd9d2}
+.facts{display:flex;flex-wrap:wrap;gap:0.5rem 2.5rem;margin:0}
+.facts div{display:flex;flex-direction:column;gap:0.25rem}
+.facts dt{color:var(--smoke)}
+.facts dd{margin:0;color:#e8e5de;font-size:clamp(0.9rem,1.1vw,1.05rem)}
+.sel{display:flex;flex-direction:column;border-top:1px solid #222}
+.sel div{display:grid;grid-template-columns:4.5rem minmax(0,1.4fr) minmax(0,1fr);gap:1rem;padding:clamp(0.4rem,1.1vh,0.7rem) 0;border-bottom:1px solid #1a1a19;align-items:baseline}
+.sel .y{color:var(--smoke)}
+.sel .t{font-weight:760;font-size:clamp(0.95rem,1.15vw,1.125rem);line-height:1.25}
+.sel .r{color:#bdbab3;font-size:clamp(0.85rem,1vw,1rem);line-height:1.3}
+.acts{display:flex;flex-wrap:wrap;gap:0.5rem}
+.acts>*{min-height:2.875rem;display:inline-flex;align-items:center;padding:0 1.125rem;border:1px solid #3a3936;border-radius:62.44rem;font-family:var(--m);font-size:0.8125rem;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+.acts .roll{background:var(--paper);color:#000;border-color:var(--paper)}
+.acts>*:hover{border-color:var(--paper)}
+@media(max-width:900px),(max-aspect-ratio:1/1){.scene{height:auto;min-height:0;scroll-snap-align:none}.frame{grid-template-columns:minmax(0,1fr)}.hs{height:auto;justify-content:center}.hs img{height:auto;max-height:62svh;max-width:100%}.prof{justify-content:flex-start}}
+@media(max-width:760px){.top span:last-child{display:none}.scene{padding-top:4.75rem}.sel div{grid-template-columns:3.25rem minmax(0,1fr)}.sel .r{grid-column:2}}
+</style>
+<div id="scenes"></div>
+</main>
+
+<style>
+footer{background:#000;color:var(--paper);padding:3.5rem var(--gut) 2.25rem;border-top:1px solid #222;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.75rem;scroll-snap-align:end}
+footer .big{grid-column:1/-1;font-size:clamp(2.25rem,6vw,5rem)}
+footer p{margin:0 0 0.375rem}
+footer .mono{color:var(--smoke)}
+footer .proto{grid-column:1/-1;border-top:1px solid #222;padding-top:1rem;color:#6d6a64}
+</style>
+<footer>
+  <div class="title big">No Secrets. Just Potential.</div>
+  <div><p class="mono">Enquire about any artist</p><p>agent@sanssecret.agency</p></div>
+  <div><p class="mono">Models</p><p><a href="index.html">Self-Titled · SS27 →</a></p></div>
+  <div><p class="mono">Elsewhere</p><p>@sans.secret</p><p>Marrakech · Paris · New York</p></div>
+</footer>
+
+<style>
+#roll{position:fixed;inset:0;z-index:60;background:#000;overflow:auto;overscroll-behavior:contain}
+#roll .bgimg{position:fixed;inset:0;background-size:cover;background-position:center 30%;opacity:.12;filter:grayscale(1) blur(2px);pointer-events:none}
+.rwrap{position:relative;display:grid;grid-template-columns:minmax(0,min(26vw,24rem)) minmax(0,1fr);gap:clamp(1.75rem,5vw,5rem);max-width:77.5rem;margin:0 auto;padding:6rem var(--gut) 5rem}
+.rside{position:sticky;top:6rem;align-self:start}
+.rside img{width:100%;height:auto;display:block;background:#111}
+.rside .title{font-size:clamp(1.75rem,3vw,2.5rem);margin-top:1rem}
+.rside .mono{color:var(--smoke);margin:0.5rem 0 0}
+.rlist>*{opacity:0;transform:translateY(3.75rem)}
+#roll.on .rlist>*{animation:rollup 1.1s cubic-bezier(.2,.7,.15,1) forwards;animation-delay:calc(var(--i)*90ms + 150ms)}
+@keyframes rollup{to{opacity:1;transform:none}}
+.rlist h3{font-family:var(--m);font-weight:400;font-size:0.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--smoke);margin:2.5rem 0 0.75rem;text-align:center}
+.rlist h3:first-child{margin-top:0}
+.bio{font-size:clamp(1.062rem,1.4vw,1.25rem);line-height:1.5;color:#dcd9d2;text-align:center;max-width:40rem;margin:0 auto}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0.25rem 1.75rem;padding:0.5625rem 0;border-bottom:1px solid #1d1d1b}
+.cr .t{text-align:right;font-weight:760;font-stretch:100%;font-size:1.062rem;line-height:1.3}
+.cr .t small{display:block;font-family:var(--m);font-weight:400;font-size:0.75rem;color:var(--smoke);margin-top:3px}
+.cr .r{font-size:0.9375rem;color:#dcd9d2;line-height:1.35}
+.cr .r small{display:block;font-family:var(--m);font-size:0.75rem;color:var(--smoke);margin-top:3px;text-transform:uppercase}
+.spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0.25rem 1.75rem;padding:0.5625rem 0;border-bottom:1px solid #1d1d1b}
+.spec span:first-child{text-align:right;font-family:var(--m);font-size:0.8125rem;color:var(--smoke);text-transform:uppercase}
+.spec span:last-child{font-size:0.9375rem;color:#dcd9d2}
+.rclose{position:fixed;top:1rem;right:var(--gut);z-index:2;min-height:2.75rem;padding:0 1rem;border:1px solid #3a3936;border-radius:62.44rem;background:#000;font-family:var(--m);font-size:0.8125rem;text-transform:uppercase}
+.rnav{display:flex;justify-content:center;gap:0.5rem;margin-top:3rem}
+.rnav button,.rnav a{min-height:2.875rem;display:inline-flex;align-items:center;padding:0 1.125rem;border:1px solid #3a3936;border-radius:62.44rem;font-family:var(--m);font-size:0.8125rem;text-transform:uppercase;text-decoration:none}
+@media(max-width:760px){.rwrap{grid-template-columns:minmax(0,1fr);padding-top:4.75rem}.rside{position:static;display:grid;grid-template-columns:6.875rem minmax(0,1fr);gap:0.875rem;align-items:end}.rside .title{margin-top:0}.cr,.spec{grid-template-columns:minmax(0,1fr);gap:2px}.cr .t,.spec span:first-child{text-align:left}}
+</style>
+<div id="roll" hidden role="dialog" aria-modal="true" aria-label="Credits">
+  <div class="bgimg" id="rbg"></div>
+  <button class="rclose" id="rclose">Close ✕</button>
+  <div class="rwrap">
+    <aside class="rside" id="rside"></aside>
+    <div class="rlist" id="rlist"></div>
+  </div>
+</div>
+
+<script>
+{
+const T=[
+{s:"francisco-patricio",n:"Francisco Patricio",d:"Dancer · Choreographer · Movement director",b:"Paris",pos:"50% 62%",line:"Movement as the first language.",
+ bio:"Portuguese dancer and choreographer, formerly a company dancer with Ballett Theater Basel and Ballet National de Marseille. Freelance since 2023.",
+ spec:[["Languages","Portuguese (native), English, French"],["Nationality","Portuguese"],["Height","170 cm · 5′7″"]],
+ cr:[["Selected 2026",[["","Harry Styles, “Dance No More”","Dancer","Music video · choreography Ryan Heffington · dir. Colin Solal Cardo"],["","Milano Cortina 2026 Olympic Winter Games","Dancer","Opening ceremony · San Siro, Milan · creative direction Marco Balich"]]],
+     ["Companies",[["2023–","Freelance","Dancer and choreographer",""],["2019–23","Ballett Theater Basel","Company dancer",""],["2016–19","Ballet National de Marseille","Company dancer",""]]],
+     ["Repertoire",[["","Sharon Eyal","Salt Womb",""],["","Alexander Ekman","Cow",""],["","Johan Inger","Bliss",""],["","Marcos Morau","Forest Fires",""],["","Emio Greco & Pieter C. Scholten","Boléro · Le Corps du Ballet · Non Solo Medea",""]]],
+     ["Choreography",[["2024","Just Breathe…","Choreographer","Kayzer Ballet"],["2024","For Those Who Wonder","Choreographer","Braswell Arts Center"],["2023","If You Ever Need Me…","Choreographer","Dance Basel"],["2022–24","Through Your Eyes","Choreographer","Theaterplatz Basel · Future Dance Festival NY · Swiss Offspring"]]]],
+ tr:["École Supérieure de Danse de Marseille, 2016–17","Ballettschule Theater Basel, 2015–16","National Conservatory Dance School, Lisbon, 2012–15","Prix de Lausanne"],reels:[]},
+{s:"alexandra-laliberte",n:"Alexandra Laliberte",d:"Actor · Producer · Writer",b:"New York · Mexico City · Málaga",pos:"50% 20%",line:"Drama, comedy, dance: three reels, one performer.",
+ bio:"Norwegian-American actor, producer and writer, trained at the American Academy of Dramatic Arts. Founder of Salon De Artistas.",
+ spec:[["Languages","English, Norwegian, Spanish"],["Accents","British, French, German, Russian, Scandinavian, Spanish (Spain)"],["Skills","Producing, writing, comedy, hosting, voiceover, ballet, contemporary, jazz, tap, hip hop, Muay Thai, boxing, saxophone"]],
+ cr:[["Film",[["","The Dark Room","",""]]],["Television",[["","The Deuce","","HBO"]]]],
+ tr:["American Academy of Dramatic Arts","BSc Biomedical Sciences, University of Sussex"],
+ reels:[["Dramatic reel","https://vimeo.com/1101902194"],["Comedic reel","https://vimeo.com/1101905328"],["Dance reel","https://vimeo.com/1037240214"]]},
+{s:"alfredo-guenzani",n:"Alfredo Guenzani",d:"Actor · Creative director",b:"New York",pos:"50% 30%",line:"Four languages. A drummer's timing.",
+ bio:"Italian-born actor, creative director, musician and producer.",
+ spec:[["Languages","English, Italian, French, Spanish"],["Skills","Drums and percussion, music production, hosting, stage combat, boxing, fencing, dance (ballet, jazz, tango, tap)"],["Union","SAG-AFTRA eligible"]],
+ cr:[["Television",[["","American Horror Stories, “Tapeworm”","Pele","FX / Hulu"]]]],tr:[],reels:[]},
+{s:"arnold-harper-ii",n:"Arnold Harper II",d:"Actor · Vocalist · Performer",b:"New York City",pos:"40% 0%",line:"Character. Voice. Presence.",
+ bio:"Baltimore-born, New York-based actor, singer and stylist whose work connects performance with a distinctive visual point of view.",
+ spec:[["Union","AEA"],["Disciplines","Musical theatre, concert, styling"]],
+ cr:[["Stage",[["","Waitress","Cal · understudy Joe","North Shore Music Theatre"],["","The Color Purple","Buster / Grady / Ensemble","Denver Center for the Performing Arts"],["","Ain’t Misbehavin’","Company","Barrington Stage Company"],["","Five Guys Named Moe","Eat Moe","Playhouse on Park"]]],
+     ["Concert & audio",[["2024","54 Sings Silk Sonic","Concert appearance","54 Below"],["2021","The Color Purple Audio Experience","Ensemble","A Benefit for Black Womxn"],["2019","Bridging the Gap","“Dare You to Move / Beautiful City”","54 Below"]]]],tr:[],reels:[]},
+{s:"christian-peterson",n:"Christian Peterson",d:"Actor",b:"London · Oxford · New York",pos:"50% 24%",line:"Dry wit. Low-key charisma. Clear to work across the US, UK and EU.",
+ bio:"German-born actor trained at the British American Drama Academy in Oxford and the Michael Chekhov School in New York. Led two features for director Cody Knotts.",
+ spec:[["Languages","English, German"],["Accents","British RP, Cockney, South East England, Scottish, Irish, American Southern, New York, New England, Californian, German, French, Russian / East European"],["Skills","Baritone; voiceover and dubbing; drums; violin; ballroom, swing, waltz; American football, baseball, basketball, skiing, swimming, weight training"],["Eligible to work","US, UK, EU"]],
+ cr:[["Film",[["2027","Behind a Mask","Edward Coventry","Eternity Box Films / Amazon Prime Video · dir. Cody Knotts"],["2026","The Blithedale Romance","Hollingsworth (Lead)","Eternity Box Films / Amazon Prime · dir. Cody Knotts"],["2023","Wieland","Theodore Wieland (Lead)","C&V Films / Amazon Prime · dir. Cody Knotts"],["2023","Indiana Jones and the Dial of Destiny","Nazi Sentry","Lucasfilm / Paramount · dir. James Mangold"]]],
+     ["Television",[["2023","Gossip Girl","Waiter","HBO Max · dir. Jane Lynch"],["2021","Shakespeare & Hathaway: Private Investigators","Buyer","BBC · dir. John Maidens"]]],
+     ["Short film",[["2027","The Lucky Ones","Gerhardt","3Laws Entertainment · dir. Matthew Hazandras"],["2026","Wingman","Steven","dir. Lukas Mohl"],["2023","The Two Gambits","Burglar","Picture Point Productions · dir. Matthew Hazandras"],["2021","Napp’d","Miles","dir. Sean Wilcock"],["2020","Dichotomy","Joseph","dir. Lei Zhang"]]],
+     ["Theatre",[["2024–26","Kindness: A Legacy of the Holocaust","Multiple roles","Voices of the Holocaust · UK tour · dir. Cate Hollis"]]],
+     ["Commercial",[["2025","Sleep Awake, “Past Your Bedtime” trailer","Gareth Jones","Blumhouse / Dialect Inc"],["2023","FanDuel","Jogger","Drool Productions · dir. Freddie Powell"]]]],
+ tr:["British American Drama Academy, Oxford (with Yale School of Drama)","Michael Chekhov School, New York","BA Hons English Literature and Journalism, University of Bridgeport"],reels:[["Reel","https://vimeo.com/1087848286"]]},
+{s:"kabir-tarake",n:"Kabir Tarake",d:"Actor",b:"Netherlands · London",pos:"50% 30%",line:"Identity, exile, power, desire. Seven languages.",
+ bio:"Afghan-born Dutch actor trained in theatre and screen, with a range that runs from romantic lead to political rebel.",
+ spec:[["Languages","Dutch, English, Pashto, Dari, Farsi, Hindi, Urdu"],["Skills","Hip hop dance, boxing, calisthenics, football, weight training"],["Licences","Car, motorcycle"]],
+ cr:[["Television",[["2025","The Golden Hour (Het Gouden Uur)","Omar","NL Film · dir. Lourens Blok"]]],["Voice",[["2026","Rebel (Gelukszoeker)","Junior","BNNVARA · dir. Loek Hennipman"]]],["Web series",[["2024","Koolhoven Presenteert","Bardo","dir. David-Jan Bronsgeest, David Kleijwegt"]]],["Commercial",[["2023","KFC","Main Customer","Chuck Studios Amsterdam · dir. Niels la Croix"]]],
+     ["Theatre",[["2022","Psycho Girlfriend","Seth","Lab 111, Amsterdam"],["2022","The Dead Guy","Freddy","Lab 111, Amsterdam"],["2021","Actress","Mike","Wonderhouse Boutique, Amsterdam"],["2021","The Miser (De Vrek)","Valère","De Nederlandse Acteursschool"],["2021","The Talented Ones","Luke","Lab 111, Amsterdam"],["2020","Swimming with Sharks","Guy","Lab 111, Amsterdam"]]]],
+ tr:["Mulholland Academy, Professional One-Year Acting Program, 2019–20","De Nederlandse Acteursschool, 2018–19","Postcastelijn, Kemna Training, 2015–16","Media College Amsterdam, 2012–14"],reels:[["Demo reel","https://www.youtube.com/watch?v=9iYau4KGYKk"]]},
+{s:"kevin-black",n:"Kevin Black",d:"Actor · Writer · Model",b:"Atlanta",pos:"50% 32%",line:"Writes it, directs it, plays it. In English and Spanish.",
+ bio:"Actor, writer, director and plus-size model, working in English and Spanish. Founded Matusalem Pictures in 2022.",
+ spec:[["Languages","English, Spanish"],["Skills","Writing, directing"]],
+ cr:[["Film",[["2023","Just My Type","Bar Patron","dir. Jill Melody"]]],["Television",[["2022","Toxic Shock","NV","dir. Meg Poveromo"]]],
+     ["Short film",[["2023","Flowers for Autumn","Hunter","dir. Kevin Black"],["2023","Uncle Tito","Uncle Tito","dir. Maria Benjumea"],["2023","Coin Toss","Jerry Negron","dir. Kevin Pirela"],["2022","Caught in Love","Ernesto","dir. Kevin Black"],["2021","Sour Apple Bath Bombs","Ronald","dir. Meg Poveromo"],["2021","Roommates","Winter’s Sub","dir. Meg Poveromo"]]],
+     ["Directing",[["2023","Wolfie","Director","Short film"],["2020","Santa’s Christmas Storybook","Director","Musical theatre"]]]],tr:[],reels:[]},
+{s:"victor-joel-ortiz",n:"Victor Joel Ortiz",d:"Actor",b:"New York",pos:"50% 32%",line:"A deep network television record, from Homeland to Madam Secretary.",
+ bio:"New York actor with recurring roles on Madam Secretary and All My Children. On film he has worked with Barry Levinson and Barry Sonnenfeld, and led Blood Ties, a Best Picture nominee at the Madrid International Film Festival.",
+ spec:[["Languages","English, Spanish"],["Accents","Russian, British, Irish, Scottish, Australian, Puerto Rican, Spanish (Spain), American Southern, New York, Boston"],["Skills","Kung fu, stage combat, stunt falls, scuba, skiing, snowboarding, horseback riding, guitar"],["Union","SAG-AFTRA"]],
+ cr:[["Television",[["","Madam Secretary","Recurring","CBS · dir. F. Alcala, C. Brändström"],["","All My Children","Recurring","ABC · dir. Casey Childs"],["","Homeland","Co-Star","Showtime · dir. Jim McKay"],["","The Blacklist","Co-Star","NBC · dir. David Knoller"],["","Blindspot","Co-Star","NBC · dir. John Kretchmer"],["","Person of Interest","Co-Star","CBS · dir. Chris Fisher"],["","Power","Co-Star","Starz · dir. Frederic Berthe"],["","Unbreakable Kimmy Schmidt","Co-Star","Netflix"],["","Instinct","Co-Star","CBS · dir. Steve Shill"],["","Forever","Co-Star","ABC · dir. Michael Watkins"],["","Tommy","Co-Star","CBS · dir. Christine Moore"],["","Allegiance","Co-Star","NBC · dir. George Nolfi"],["","Believe","Co-Star","NBC · dir. Bart Freundlich"],["","Taxi Brooklyn","Co-Star","NBC · dir. Frederic Berthe"]]],
+     ["Film",[["","The Wizard of Lies","Principal","dir. Barry Levinson"],["","Men in Black 3","Principal","dir. Barry Sonnenfeld"],["","Blood Ties","Lead","dir. Robert Kornhiser · Madrid IFF 2014 Best Picture nominee"],["","The Field","Supporting","dir. Wayne Brusseau"],["","Jackie Doesn’t Want to Get Married","Supporting","dir. Ashley M. Hoban"],["","In The Dark","Supporting","dir. Bettina Bilger"],["","In Plain Sight","Supporting","dir. Alexis Perkins"],["","Post-It","Gus","dir. Steven Wilsey"]]]],
+ tr:["Meisner Technique, Fred Kareman, Carnegie Hall","Advanced Scene Study, Mimi Lieber and John Carroll Lynch, Manhattan Theatre Club","Shakespeare, Dan Sullivan, Manhattan Theatre Club","Master classes with Kathleen Turner and Judith Light","Advanced Scene Study and Acting for Film, Terry Schreiber Studio","Freeing the Natural Voice, The Linklater Center","Theatre, Florida International University"],reels:[]}
+];
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fr=s=>`talent/${s}-frame.jpg`, hd=s=>`talent/${s}-head.jpg`;
+const pad=n=>String(n).padStart(2,"0");
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* billing block */
+$("#bill").innerHTML=T.map((t,i)=>`<li><button data-i="${i}"><span class="title">${esc(t.n)}</span><span class="mono">${esc(t.d)}</span></button></li>`).join("");
+const cast=$("#cast"),bg=$("#castBg");
+$("#bill").addEventListener("pointerover",e=>{const b=e.target.closest("button");if(!b)return;bg.style.backgroundImage=`url(${fr(T[b.dataset.i].s)})`;bg.style.backgroundPosition=`center ${T[b.dataset.i].pos.split(" ")[1]}`;cast.classList.add("peek")});
+$("#bill").addEventListener("pointerout",e=>{if(!e.relatedTarget||!e.relatedTarget.closest("#bill"))cast.classList.remove("peek")});
+if(matchMedia("(hover:none)").matches){let k=0;const cyc=()=>{const x=T[k++%T.length];bg.style.backgroundImage=`url(${fr(x.s)})`;bg.style.backgroundPosition=`center ${x.pos.split(" ")[1]}`;cast.classList.add("peek")};cyc();setInterval(cyc,3500)}
+$("#bill").addEventListener("click",e=>{const b=e.target.closest("button");if(b)document.getElementById("s-"+T[b.dataset.i].s).scrollIntoView({behavior:RM?"auto":"smooth"})});
+
+/* scenes */
+const FACTK=["Union","Languages","Eligible to work","Nationality","Disciplines","Licences"];
+const facts=t=>FACTK.map(k=>t.spec.find(x=>x[0]===k)).filter(Boolean).slice(0,2);
+const sel=t=>t.cr.flatMap(([h,l])=>l).slice(0,3);
+$("#scenes").innerHTML=T.map((t,i)=>`<section class="scene" id="s-${t.s}" data-i="${i}" aria-label="${esc(t.n)}">
+  <div class="top mono"><span>SC ${pad(i+1)} / ${pad(T.length)}</span><span class="tc">00:00:00:00</span><span>Talent · Management</span></div>
+  <div class="frame">
+    <figure class="hs"><img src="${hd(t.s)}" alt="${esc(t.n)}, headshot" loading="${i<2?"eager":"lazy"}"></figure>
+    <div class="prof">
+      <div class="pg"><p class="mono kick">${esc(t.d)} · ${esc(t.b)}</p>
+      <h2 class="title">${esc(t.n)}</h2>
+      <p class="pbio">${esc(t.bio)}</p></div>
+      <div class="pg"><dl class="facts">${facts(t).map(([a,b])=>`<div><dt class="mono">${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+      <div class="sel">${sel(t).map(([y,ti,r,p])=>`<div><span class="mono y">${esc(y)||"&nbsp;"}</span><span class="t">${esc(ti)}</span><span class="r">${esc(r)}${r&&p?" · ":""}${esc(p)}</span></div>`).join("")}</div>
+      <div class="acts"><button class="roll" data-i="${i}">Roll credits</button>${t.reels.slice(0,1).map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}<a href="mailto:agent@sanssecret.agency?subject=${encodeURIComponent("Enquiry: "+t.n)}">Enquire</a></div></div>
+    </div>
+  </div>
+</section>`).join("");
+
+/* running timecode in the live scene */
+let live=null,t0=0;
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting&&e.intersectionRatio>.55){if(live&&live!==e.target)live.classList.remove("live");live=e.target;live.classList.add("live");t0=performance.now()}
+  else if(e.target===live&&e.intersectionRatio<.3){live.classList.remove("live");live=null}
+}),{threshold:[0,.3,.55,.8]});
+document.querySelectorAll(".scene").forEach(s=>io.observe(s));
+function tick(now){
+  if(live){const f=Math.floor((now-t0)/1000*24),ff=f%24,sec=Math.floor(f/24),i=+live.dataset.i;
+    live.querySelector(".tc").textContent=`${pad(1+i)}:${pad(Math.floor(sec/60)%60)}:${pad(sec%60)}:${pad(ff)}`}
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+/* credits roll */
+const roll=$("#roll");let cur=-1,opener=null;
+function rows(list){return list.map(([y,t,r,p])=>`<div class="cr"><div class="t">${esc(t)}${y?`<small>${esc(y)}</small>`:""}</div><div class="r">${esc(r)||"&nbsp;"}${p?`<small>${esc(p)}</small>`:""}</div></div>`).join("")}
+function openRoll(i,from){
+  cur=i;opener=from||opener;const t=T[i];let k=0;const I=()=>`style="--i:${k++}"`;
+  $("#rbg").style.backgroundImage=`url(${fr(t.s)})`;
+  $("#rside").innerHTML=`<img src="${hd(t.s)}" alt="${esc(t.n)}, headshot"><div><div class="title">${esc(t.n)}</div><p class="mono">${esc(t.d)}</p><p class="mono">${esc(t.b)}</p></div>`;
+  $("#rlist").innerHTML=
+    `<h3 ${I()}>About</h3><p class="bio" ${I()}>${esc(t.bio)}</p>`+
+    t.cr.map(([h,l])=>`<h3 ${I()}>${esc(h)}</h3><div ${I()}>${rows(l)}</div>`).join("")+
+    (t.tr.length?`<h3 ${I()}>Training</h3><div ${I()}>${t.tr.map(x=>`<div class="cr"><div class="t">${esc(x)}</div><div class="r">&nbsp;</div></div>`).join("")}</div>`:"")+
+    `<h3 ${I()}>Details</h3><div ${I()}>${t.spec.map(([a,b])=>`<div class="spec"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join("")}<div class="spec"><span>Management</span><span>Sans Secret</span></div></div>`+
+    (t.reels.length?`<h3 ${I()}>Reels</h3><div ${I()}>${t.reels.map(([l,u])=>`<div class="spec"><span>${esc(l)}</span><span><a href="${u}" target="_blank" rel="noopener">Watch ↗</a></span></div>`).join("")}</div>`:"")+
+    `<div class="rnav" ${I()}><button id="rp">← ${esc(T[(i+T.length-1)%T.length].n.split(" ")[0])}</button><a href="mailto:agent@sanssecret.agency?subject=${encodeURIComponent("Enquiry: "+t.n)}">Enquire</a><button id="rn">${esc(T[(i+1)%T.length].n.split(" ")[0])} →</button></div>`;
+  roll.hidden=false;roll.classList.remove("on");roll.scrollTop=0;void roll.offsetWidth;roll.classList.add("on");
+  document.body.style.overflow="hidden";$("#rclose").focus({preventScroll:true});
+  $("#rp").onclick=()=>openRoll((i+T.length-1)%T.length);$("#rn").onclick=()=>openRoll((i+1)%T.length);
+}
+function closeRoll(){
+  roll.hidden=true;document.body.style.overflow="";
+  const sc=document.getElementById("s-"+T[cur].s);sc.scrollIntoView({behavior:"auto"});
+  sc.querySelector(".roll").focus({preventScroll:true});
+}
+$("#scenes").addEventListener("click",e=>{const b=e.target.closest(".roll");if(b)openRoll(+b.dataset.i,b)});
+$("#rclose").onclick=closeRoll;
+addEventListener("keydown",e=>{if(!roll.hidden){if(e.key==="Escape")closeRoll();if(e.key==="ArrowRight")openRoll((cur+1)%T.length);if(e.key==="ArrowLeft")openRoll((cur+T.length-1)%T.length)}});
+}
+</script>
+</body>
+</html>
