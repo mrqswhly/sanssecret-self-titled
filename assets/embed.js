@@ -10,7 +10,7 @@
     if(a.dataset.page){e.preventDefault();parent.postMessage({ss:"nav",slug:a.dataset.page,hash:""},"*");return}
     if(/^mailto:/i.test(h)){e.preventDefault();parent.postMessage({ss:"mail",href:h},"*");return}
     if(/^https?:/i.test(h)){a.target="_blank";a.rel="noopener";return}
-    const m=h.match(/^(index\.html|talent\.html)(#[\w-]*)?$/);
-    if(m){e.preventDefault();parent.postMessage({ss:"nav",slug:pages[m[1]],hash:m[2]||""},"*")}
+    const m=h.match(/^([a-z0-9-]+)\.html(#[\w=&-]*)?$/);
+    if(m){e.preventDefault();parent.postMessage({ss:"nav",slug:m[1]==="index"?"":m[1],hash:m[2]||""},"*")}
   },true);
 })();

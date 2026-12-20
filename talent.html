@@ -24,7 +24,7 @@ a{color:inherit}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-snap-type:none}}
 </style>
-<script src="assets/embed.js?v=2"></script>
+<script src="assets/embed.js?v=3"></script>
 </head>
 <body>
 
@@ -38,7 +38,7 @@ a{color:inherit}
 </style>
 <header id="top">
   <a class="wm" href="index.html"><img src="assets/wordmark-paper.png" alt="Sans Secret"></a>
-  <nav aria-label="Sections"><a href="index.html">Models</a><a href="talent.html" aria-current="page">Talent</a><a href="https://sanssecret.agency/productions" data-page="productions">Productions</a><a href="index.html#call">Open call</a></nav>
+  <nav aria-label="Sections"><a href="index.html">Models</a><a href="talent.html" aria-current="page">Talent</a><a href="https://sanssecret.agency/productions" data-page="productions">Productions</a><a href="open-call.html">Open call</a></nav>
 </header>
 
 <style>
@@ -284,6 +284,9 @@ function closeRoll(){
 $("#scenes").addEventListener("click",e=>{const b=e.target.closest(".roll");if(b)openRoll(+b.dataset.i,b)});
 $("#rclose").onclick=closeRoll;
 addEventListener("keydown",e=>{if(!roll.hidden){if(e.key==="Escape")closeRoll();if(e.key==="ArrowRight")openRoll((cur+1)%T.length);if(e.key==="ArrowLeft")openRoll((cur+T.length-1)%T.length)}});
+/* Deep link from the old profile addresses: #t=slug opens that one-sheet */
+(()=>{const t=new URLSearchParams(location.hash.slice(1)).get("t");const el=t&&document.getElementById("s-"+t);
+  if(el){document.documentElement.style.scrollSnapType="none";setTimeout(()=>{el.scrollIntoView({behavior:"auto"});document.documentElement.style.scrollSnapType=""},300);history.replaceState(null,"",location.pathname+location.search)}})();
 }
 </script>
 </body>

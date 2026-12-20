@@ -24,7 +24,7 @@ a{color:inherit}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script src="assets/embed.js?v=2"></script>
+<script src="assets/embed.js?v=3"></script>
 </head>
 <body>
 
@@ -53,7 +53,7 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none;opacity:.8}
     <button class="chip" data-f="Candid" aria-pressed="false">Candid<sup id="cCandid"></sup></button>
     <a class="chip" href="talent.html">Talent</a>
     <a class="chip" href="https://sanssecret.agency/productions" data-page="productions">Productions</a>
-    <button class="chip" id="toCall">Open call</button>
+    <a class="chip" href="open-call.html">Open call</a>
   </nav>
   <div class="right">
     <div class="views" role="group" aria-label="View">
@@ -602,7 +602,7 @@ function setView(nv,noHash){
 }
 $$(".views button").forEach(b=>b.onclick=()=>setView(b.dataset.v));
 addEventListener("hashchange",()=>setView(location.hash==="#board"?"board":"field",true));
-$("#toCall").onclick=()=>$("#call").scrollIntoView({behavior:RM?"auto":"smooth"});
+/* Open call now has its own page */
 $("#home").onclick=e=>{e.preventDefault();setView("field")};
 
 /* focus card */
@@ -698,6 +698,12 @@ $("#dReq").onclick=()=>{
 
 syncSL();
 if(location.hash==="#board")setView("board",true);
+/* Deep links from the old profile and board addresses: #m=slug opens that card, #f=Women filters the Field */
+(()=>{const h=new URLSearchParams(location.hash.slice(1));
+  const f=h.get("f");if(f){const b=document.querySelector(`.chip[data-f="${CSS.escape(f)}"]`);if(b)b.click()}
+  const m=h.get("m");if(m&&cards[m]){setTimeout(()=>{centerOn(m);setTimeout(()=>openCard(m,cards[m].el),RM?0:700)},400)}
+  if(f||m)history.replaceState(null,"",location.pathname+location.search);
+})();
 }
 </script>
 </body>
