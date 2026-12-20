@@ -3,7 +3,6 @@
 (()=>{
   if(window.top===window)return;
   document.documentElement.classList.add("embedded");
-  const pages={"index.html":"","talent.html":"talent"};
   document.addEventListener("click",e=>{
     const a=e.target.closest("a[href]");if(!a)return;
     const h=a.getAttribute("href");
