@@ -100,6 +100,7 @@ p{margin:0}
 .originals{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
 .crop{aspect-ratio:2/1;overflow:hidden;background:#151514}
 .crop img{width:100%;height:auto;display:block}
+.crop.nose{aspect-ratio:4/3;position:relative}.crop.nose img{position:absolute;left:0;bottom:0}
 .orig h3{margin:1.125rem 0 .5rem;font-size:clamp(2rem,4.2vw,4.25rem)}
 .status{display:grid;gap:.25rem;color:var(--concrete)}
 .status span::before{content:"";display:inline-block;width:.4375rem;height:.4375rem;border:1px solid currentColor;border-radius:50%;margin-right:.5rem;vertical-align:.08rem}
@@ -203,7 +204,7 @@ p{margin:0}
         <p class="status mono"><span>Narrative film · In development</span></p>
       </a>
       <a class="orig" href="https://sanssecret.agency/saint-of-desire" data-page="saint-of-desire" style="text-decoration:none">
-        <figure class="frame"><img src="https://i-p.rmcdn.net/6a0d9d06ce0708e8e3f1535f/6575097/image-03b4a39e-6992-4482-bf52-4642536e4577.jpg" width="1536" height="2048" loading="lazy" alt="Saint of Desire artwork, cropped from the nose down"></figure>
+        <div class="crop nose"><img src="https://i-p.rmcdn.net/6a0d9d06ce0708e8e3f1535f/6575097/image-03b4a39e-6992-4482-bf52-4642536e4577.jpg" width="1536" height="2048" loading="lazy" alt="Saint of Desire artwork, cropped from the nose down"></div>
         <h3 class="wide">Saint of Desire</h3>
         <p class="status mono"><span class="live">Album · Mastering</span><span>Codex short film · Pre-production</span></p>
       </a>
