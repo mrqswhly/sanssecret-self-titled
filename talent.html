@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sans Secret · Talent</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://sanssecret.agency/talent">
+<link rel="canonical" href="https://sanssecret.agency/talent/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -19,26 +19,26 @@ body{background:#000;color:var(--paper);font:1rem/1.5 var(--g);overflow-x:clip;-
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 a{color:inherit}
 .mono{font-family:var(--m);font-size:0.8125rem;letter-spacing:.04em;text-transform:uppercase}
-.title{font-family:var(--g);font-weight:800;font-stretch:118%;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
+.title{overflow-wrap:anywhere;font-family:var(--g);font-weight:800;font-stretch:118%;text-transform:uppercase;line-height:.92;letter-spacing:-.01em}
 :focus-visible{outline:2px solid #C9444E;outline-offset:3px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-snap-type:none}}
 </style>
-<script src="assets/embed.js?v=4"></script>
+<script src="assets/embed.js?v=5"></script>
 </head>
 <body>
 
 <style>
-#top{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.125rem var(--gut);color:#fff;mix-blend-mode:difference}
+#top{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.125rem var(--gut);color:var(--paper);background:var(--ink)}
 .wm{display:inline-flex;align-items:center;min-height:2.75rem}.wm img{height:1.25rem;width:auto;display:block}
 #top nav{display:flex;gap:0.25rem;overflow-x:auto;scrollbar-width:none}
 #top nav a{flex:none;min-height:2.75rem;display:inline-flex;align-items:center;padding:0 0.75rem;text-decoration:none;font-family:var(--m);font-size:0.8125rem;text-transform:uppercase;letter-spacing:.04em;opacity:.6}
 #top nav a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:0.375rem}
-@media(max-width:600px){.wm img{height:1rem}#top{gap:0.5rem}#top nav a{padding:0 0.375rem;font-size:0.75rem}}
+@media(max-width:700px){#top{display:grid;grid-template-columns:1fr;gap:0;padding:0.5rem var(--gut)}.wm img{height:1rem}#top nav{justify-content:space-between}#top nav a{padding:0 0.125rem}}
 </style>
 <header id="top">
   <a class="wm" href="index.html"><img src="assets/wordmark-paper.png" alt="Sans Secret"></a>
-  <nav aria-label="Sections"><a href="index.html">Models</a><a href="talent.html" aria-current="page">Talent</a><a href="https://sanssecret.agency/productions" data-page="productions">Productions</a><a href="open-call.html">Open call</a></nav>
+  <nav aria-label="Sections"><a href="index.html">Models</a><a href="talent.html" aria-current="page">Talent</a><a href="https://sanssecret.agency/productions/" data-page="productions">Productions</a><a href="open-call.html">Open call</a></nav>
 </header>
 
 <style>
@@ -49,57 +49,54 @@ a{color:inherit}
 #cast>*:not(#castBg){position:relative;z-index:1}
 .intro{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2.5rem;margin-bottom:clamp(1rem,4vh,3rem)}
 .intro p{margin:0;max-width:32.5rem;font-size:clamp(1.062rem,1.5vw,1.312rem);line-height:1.4;color:#dcd9d2}
-.intro .mono{color:var(--smoke)}
+.intro .mono{color:var(--smoke);margin:0;font-weight:400}
 .bill{list-style:none;margin:0;padding:0;border-top:1px solid #2a2927}
 .bill li{border-bottom:1px solid #2a2927}
 .bill button{width:100%;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:clamp(0.25rem,1.1vh,0.9rem) 0;text-align:left;transition:padding .3s,color .3s;color:#cfccc5;text-shadow:0 2px 30px rgba(0,0,0,.55)}
 .bill button:hover,.bill button:focus-visible{color:#fff;padding-left:0.875rem}
 .bill .title{font-size:clamp(1.625rem,min(5vw,6.3vh),9rem)}
-#cast.peek .bill button:not(:hover){color:rgba(207,204,197,.55)}
 .bill .mono{color:#b3b0a9;flex:none;text-align:right;text-shadow:0 1px 10px #000,0 0 2px #000}
-@media(max-width:600px){.bill .mono{display:none}}
+@media(max-width:700px){#cast{padding-top:7rem}.bill .mono{display:none}}
 </style>
 <main>
 <section id="cast" aria-labelledby="castH">
   <div id="castBg" aria-hidden="true"></div>
   <div class="intro">
-    <div><p class="mono" id="castH">Talent · Management</p></div>
+    <div><h1 class="mono" id="castH">Talent · Management</h1></div>
     <p>Actors, performers and movement artists under management, across film, television, stage and live work. The list stays short on purpose: Talent is capped at ten. Every scene rolls its own credits.</p>
   </div>
   <ol class="bill" id="bill"></ol>
 </section>
 
 <style>
-.scene{position:relative;height:100svh;min-height:36rem;display:grid;grid-template-rows:auto minmax(0,1fr);gap:0.875rem;scroll-snap-align:start;background:#000;padding:5.25rem var(--gut) clamp(1.25rem,4vh,2.5rem)}
+.scene{position:relative;min-height:max(36rem,100svh);display:grid;grid-template-rows:auto minmax(0,1fr);gap:0.875rem;scroll-snap-align:start;background:#000;padding:5.25rem var(--gut) clamp(1.25rem,4vh,2.5rem)}
 .top{display:flex;justify-content:space-between;gap:0.75rem;color:var(--smoke)}
 .top .tc{color:#e8e5de;font-variant-numeric:tabular-nums}
 .top .tc::before{content:"";display:inline-block;width:0.4375rem;height:0.4375rem;border-radius:50%;background:#C9444E;margin-right:0.5rem;vertical-align:1px;opacity:0;transition:opacity .3s}
 .scene.live .top .tc::before{opacity:1}
-.frame{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(1.5rem,4vw,4.5rem);min-height:0;border-top:1px solid #222;border-bottom:1px solid #222;padding:clamp(0.875rem,2.2vh,1.5rem) 0}
-.hs{margin:0;height:100%;min-height:0;display:flex;align-items:stretch}
-.hs img{height:100%;width:auto;max-width:min(44vw,40rem);object-fit:contain;display:block;background:#0d0d0d}
+.frame{display:grid;grid-template-columns:minmax(0,min(44%,40rem)) minmax(0,1fr);gap:clamp(1.5rem,4vw,4.5rem);min-height:0;border-top:1px solid #222;border-bottom:1px solid #222;padding:clamp(0.875rem,2.2vh,1.5rem) 0}
+.hs{margin:0;display:flex;align-items:center;justify-content:center}
+.hs img{height:auto;width:auto;max-width:100%;max-height:max(16rem,calc(100svh - 12rem));object-fit:contain;display:block;background:#0d0d0d}
 .prof{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(1.25rem,3vh,2.5rem);min-height:0;min-width:0;padding:0.25rem 0}
 .pg{display:flex;flex-direction:column;gap:clamp(0.75rem,2vh,1.375rem)}
-.pg{transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.15,1)}
-.scene:not(.live) .pg{opacity:.35;transform:translateY(0.5rem)}
 .prof .kick{color:var(--smoke);margin:0}
 .prof h2{margin:0;font-size:clamp(2rem,min(4.4vw,8vh),5.75rem)}
 .prof .pbio{margin:0;max-width:40rem;font-size:clamp(0.95rem,min(1.25vw,2.2vh),1.25rem);line-height:1.5;color:#dcd9d2}
 .facts{display:flex;flex-wrap:wrap;gap:0.5rem 2.5rem;margin:0}
 .facts div{display:flex;flex-direction:column;gap:0.25rem}
 .facts dt{color:var(--smoke)}
-.facts dd{margin:0;color:#e8e5de;font-size:clamp(0.9rem,1.1vw,1.05rem)}
+.facts dd{overflow-wrap:anywhere;margin:0;color:#e8e5de;font-size:clamp(0.9rem,1.1vw,1.05rem)}
 .sel{display:flex;flex-direction:column;border-top:1px solid #222}
 .sel div{display:grid;grid-template-columns:4.5rem minmax(0,1.4fr) minmax(0,1fr);gap:1rem;padding:clamp(0.4rem,1.1vh,0.7rem) 0;border-bottom:1px solid #1a1a19;align-items:baseline}
 .sel .y{color:var(--smoke)}
 .sel .t{font-weight:760;font-size:clamp(0.95rem,1.15vw,1.125rem);line-height:1.25}
-.sel .r{color:#bdbab3;font-size:clamp(0.85rem,1vw,1rem);line-height:1.3}
+.sel .r{overflow-wrap:anywhere;color:#bdbab3;font-size:clamp(0.85rem,1vw,1rem);line-height:1.3}
 .acts{display:flex;flex-wrap:wrap;gap:0.5rem}
-.acts>*{min-height:2.875rem;display:inline-flex;align-items:center;padding:0 1.125rem;border:1px solid #3a3936;border-radius:62.44rem;font-family:var(--m);font-size:0.8125rem;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+.acts>*{min-height:2.875rem;display:inline-flex;align-items:center;padding:0 1.125rem;border:1px solid #3a3936;border-radius:62.44rem;font-family:var(--m);font-size:0.8125rem;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
 .acts .roll{background:var(--paper);color:#000;border-color:var(--paper)}
 .acts>*:hover{border-color:var(--paper)}
 @media(max-width:900px),(max-aspect-ratio:1/1){.scene{height:auto;min-height:0;scroll-snap-align:none}.frame{grid-template-columns:minmax(0,1fr)}.hs{height:auto;justify-content:center}.hs img{height:auto;max-height:62svh;max-width:100%}.prof{justify-content:flex-start}}
-@media(max-width:760px){.top span:last-child{display:none}.scene{padding-top:4.75rem}.sel div{grid-template-columns:3.25rem minmax(0,1fr)}.sel .r{grid-column:2}}
+@media(max-width:760px){.top span:last-child{display:none}.scene{padding-top:7rem}.sel div{grid-template-columns:3.25rem minmax(0,1fr)}.sel .r{grid-column:2}}
 </style>
 <div id="scenes"></div>
 </main>
@@ -109,16 +106,15 @@ footer{background:#000;color:var(--paper);padding:3.5rem var(--gut) 2.25rem;bord
 footer .big{grid-column:1/-1;font-size:clamp(2.25rem,6vw,5rem)}
 footer p{margin:0 0 0.375rem}
 footer .mono{color:var(--smoke)}
-footer .proto{grid-column:1/-1;border-top:1px solid #222;padding-top:1rem;color:#6d6a64}
 </style>
 <footer>
   <div class="title big">No Secrets. Just Potential.</div>
-  <div><p class="mono">Enquire about any artist</p><p>agent@sanssecret.agency</p></div>
+  <div><p class="mono">Enquire about any artist</p><p><a href="mailto:agent@sanssecret.agency">agent@sanssecret.agency</a></p></div>
   <div><p class="mono">Models</p><p><a href="index.html">Self-Titled · SS27 →</a></p></div>
   <div><p class="mono">Elsewhere</p><p>@sans.secret</p><p>Marrakech · Paris · New York</p></div>
-  <div class="sitemap"><p class="mono">Sans Secret</p><p><a href="https://sanssecret.agency/maison" data-page="maison">Maison</a></p><p><a href="https://sanssecret.agency/productions" data-page="productions">Productions</a></p><p><a href="https://sanssecret.agency/journal" data-page="journal">Journal</a></p><p><a href="https://sanssecret.agency/shoot-in-morocco" data-page="shoot-in-morocco">Shoot in Morocco</a></p><p><a href="https://sanssecret.agency/mother-agency" data-page="mother-agency">Mother Agency Guide</a></p><p><a href="https://sanssecret.agency/contact" data-page="contact">Contact</a></p><p class="mono legal"><a href="https://sanssecret.agency/terms" data-page="terms">Terms</a> · <a href="https://sanssecret.agency/privacy" data-page="privacy">Privacy</a></p></div>
+  <div class="sitemap"><p class="mono">Sans Secret</p><p><a href="https://sanssecret.agency/maison/" data-page="maison">Maison</a></p><p><a href="https://sanssecret.agency/productions/" data-page="productions">Productions</a></p><p><a href="https://sanssecret.agency/journal/" data-page="journal">Journal</a></p><p><a href="https://sanssecret.agency/shoot-in-morocco/" data-page="shoot-in-morocco">Shoot in Morocco</a></p><p><a href="https://sanssecret.agency/mother-agency/" data-page="mother-agency">Mother Agency Guide</a></p><p><a href="open-call.html">Open call</a></p><p><a href="https://sanssecret.agency/contact/" data-page="contact">Contact</a></p><p class="mono legal"><a href="https://sanssecret.agency/terms/" data-page="terms">Terms</a> · <a href="https://sanssecret.agency/privacy/" data-page="privacy">Privacy</a></p></div>
 </footer>
-<style>footer .sitemap a{text-decoration:none}footer .sitemap a:hover{text-decoration:underline;text-underline-offset:.25em}footer .legal{margin-top:.75rem}@media(max-width:600px){#top nav a[data-page]{display:none}}</style>
+<style>footer .sitemap a{text-decoration:none}footer .sitemap a:hover{text-decoration:underline;text-underline-offset:.25em}footer .legal{margin-top:.75rem}</style>
 
 
 <style>
@@ -129,28 +125,29 @@ footer .proto{grid-column:1/-1;border-top:1px solid #222;padding-top:1rem;color:
 .rside img{width:100%;height:auto;display:block;background:#111}
 .rside .title{font-size:clamp(1.75rem,3vw,2.5rem);margin-top:1rem}
 .rside .mono{color:var(--smoke);margin:0.5rem 0 0}
-.rlist>*{opacity:0;transform:translateY(3.75rem)}
-#roll.on .rlist>*{animation:rollup 1.1s cubic-bezier(.2,.7,.15,1) forwards;animation-delay:calc(var(--i)*90ms + 150ms)}
-@keyframes rollup{to{opacity:1;transform:none}}
+.rlist>*{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){#roll.on .rlist>*{animation:rollup 1.1s cubic-bezier(.2,.7,.15,1) both;animation-delay:calc(var(--i)*90ms + 150ms)}}
+@keyframes rollup{from{opacity:0;transform:translateY(3.75rem)}to{opacity:1;transform:none}}
+#roll.on .rlist:focus-within>*{animation:none}
 .rlist h3{font-family:var(--m);font-weight:400;font-size:0.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--smoke);margin:2.5rem 0 0.75rem;text-align:center}
 .rlist h3:first-child{margin-top:0}
 .bio{font-size:clamp(1.062rem,1.4vw,1.25rem);line-height:1.5;color:#dcd9d2;text-align:center;max-width:40rem;margin:0 auto}
 .cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0.25rem 1.75rem;padding:0.5625rem 0;border-bottom:1px solid #1d1d1b}
-.cr .t{text-align:right;font-weight:760;font-stretch:100%;font-size:1.062rem;line-height:1.3}
-.cr .t small{display:block;font-family:var(--m);font-weight:400;font-size:0.75rem;color:var(--smoke);margin-top:3px}
-.cr .r{font-size:0.9375rem;color:#dcd9d2;line-height:1.35}
-.cr .r small{display:block;font-family:var(--m);font-size:0.75rem;color:var(--smoke);margin-top:3px;text-transform:uppercase}
+.cr .t{overflow-wrap:anywhere;text-align:right;font-weight:760;font-stretch:100%;font-size:1.062rem;line-height:1.3}
+.cr .t small{display:block;font-family:var(--m);font-weight:400;font-size:0.8125rem;color:var(--smoke);margin-top:3px}
+.cr .r{overflow-wrap:anywhere;font-size:0.9375rem;color:#dcd9d2;line-height:1.35}
+.cr .r small{display:block;font-family:var(--m);font-size:0.8125rem;color:var(--smoke);margin-top:3px;text-transform:uppercase}
 .spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0.25rem 1.75rem;padding:0.5625rem 0;border-bottom:1px solid #1d1d1b}
 .spec span:first-child{text-align:right;font-family:var(--m);font-size:0.8125rem;color:var(--smoke);text-transform:uppercase}
-.spec span:last-child{font-size:0.9375rem;color:#dcd9d2}
+.spec span:last-child{overflow-wrap:anywhere;font-size:0.9375rem;color:#dcd9d2}
 .rclose{position:fixed;top:1rem;right:var(--gut);z-index:2;min-height:2.75rem;padding:0 1rem;border:1px solid #3a3936;border-radius:62.44rem;background:#000;font-family:var(--m);font-size:0.8125rem;text-transform:uppercase}
-.rnav{display:flex;justify-content:center;gap:0.5rem;margin-top:3rem}
+.rnav{display:flex;justify-content:center;flex-wrap:wrap;gap:0.5rem;margin-top:3rem}
 .rnav button,.rnav a{min-height:2.875rem;display:inline-flex;align-items:center;padding:0 1.125rem;border:1px solid #3a3936;border-radius:62.44rem;font-family:var(--m);font-size:0.8125rem;text-transform:uppercase;text-decoration:none}
 @media(max-width:760px){.rwrap{grid-template-columns:minmax(0,1fr);padding-top:4.75rem}.rside{position:static;display:grid;grid-template-columns:6.875rem minmax(0,1fr);gap:0.875rem;align-items:end}.rside .title{margin-top:0}.cr,.spec{grid-template-columns:minmax(0,1fr);gap:2px}.cr .t,.spec span:first-child{text-align:left}}
 </style>
-<div id="roll" hidden role="dialog" aria-modal="true" aria-label="Credits">
+<div id="roll" hidden role="dialog" aria-modal="true" aria-labelledby="rollName">
   <div class="bgimg" id="rbg"></div>
-  <button class="rclose" id="rclose">Close ✕</button>
+  <button class="rclose" id="rclose" type="button">Close ✕</button>
   <div class="rwrap">
     <aside class="rside" id="rside"></aside>
     <div class="rlist" id="rlist"></div>
@@ -215,27 +212,55 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fr=s=>`talent/${s}-frame.jpg`, hd=s=>`talent/${s}-head.jpg`;
 const pad=n=>String(n).padStart(2,"0");
-const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const motion=matchMedia("(prefers-reduced-motion: reduce)");
+const sizes={
+  "francisco-patricio":[733,1100],"alexandra-laliberte":[733,1100],
+  "alfredo-guenzani":[800,1000],"arnold-harper-ii":[800,1066],
+  "christian-peterson":[733,1100],"kabir-tarake":[734,1100],
+  "kevin-black":[733,1100],"victor-joel-ortiz":[427,640]
+};
+function headshot(t,loading="lazy"){
+  const [width,height]=sizes[t.s];
+  return `<img src="${hd(t.s)}" alt="${esc(t.n)}, headshot" width="${width}" height="${height}" loading="${loading}" decoding="async">`;
+}
 
 /* billing block */
 $("#bill").innerHTML=T.map((t,i)=>`<li><button data-i="${i}"><span class="title">${esc(t.n)}</span><span class="mono">${esc(t.d)}</span></button></li>`).join("");
-const cast=$("#cast"),bg=$("#castBg");
-$("#bill").addEventListener("pointerover",e=>{const b=e.target.closest("button");if(!b)return;bg.style.backgroundImage=`url(${fr(T[b.dataset.i].s)})`;bg.style.backgroundPosition=`center ${T[b.dataset.i].pos.split(" ")[1]}`;cast.classList.add("peek")});
-$("#bill").addEventListener("pointerout",e=>{if(!e.relatedTarget||!e.relatedTarget.closest("#bill"))cast.classList.remove("peek")});
-if(matchMedia("(hover:none)").matches){let k=0;const cyc=()=>{const x=T[k++%T.length];bg.style.backgroundImage=`url(${fr(x.s)})`;bg.style.backgroundPosition=`center ${x.pos.split(" ")[1]}`;cast.classList.add("peek")};cyc();setInterval(cyc,3500)}
-$("#bill").addEventListener("click",e=>{const b=e.target.closest("button");if(b)document.getElementById("s-"+T[b.dataset.i].s).scrollIntoView({behavior:RM?"auto":"smooth"})});
+const cast=$("#cast"),bg=$("#castBg"),bill=$("#bill");
+function preview(button){
+  if(!button || motion.matches)return;
+  const t=T[button.dataset.i];
+  bg.style.backgroundImage=`url(${fr(t.s)})`;
+  bg.style.backgroundPosition=`center ${t.pos.split(" ")[1]}`;
+  cast.classList.add("peek");
+}
+bill.addEventListener("pointerover",e=>preview(e.target.closest("button")));
+bill.addEventListener("focusin",e=>preview(e.target.closest("button")));
+function clearPreview(e){
+  if(!bill.contains(e.relatedTarget))cast.classList.remove("peek");
+}
+bill.addEventListener("pointerout",clearPreview);
+bill.addEventListener("focusout",clearPreview);
+motion.addEventListener("change",()=>{if(motion.matches)cast.classList.remove("peek")});
+bill.addEventListener("click",e=>{
+  const button=e.target.closest("button");
+  if(!button)return;
+  const scene=document.getElementById("s-"+T[button.dataset.i].s);
+  scene.scrollIntoView({behavior:motion.matches?"auto":"smooth"});
+  scene.querySelector("h2").focus({preventScroll:true});
+});
 
 /* scenes */
 const FACTK=["Union","Languages","Eligible to work","Nationality","Disciplines","Licences"];
 const facts=t=>FACTK.map(k=>t.spec.find(x=>x[0]===k)).filter(Boolean).slice(0,2);
 const sel=t=>t.cr.flatMap(([h,l])=>l).slice(0,3);
 $("#scenes").innerHTML=T.map((t,i)=>`<section class="scene" id="s-${t.s}" data-i="${i}" aria-label="${esc(t.n)}">
-  <div class="top mono"><span>SC ${pad(i+1)} / ${pad(T.length)}</span><span class="tc">00:00:00:00</span><span>Talent · Management</span></div>
+  <div class="top mono"><span>SC ${pad(i+1)} / ${pad(T.length)}</span><span class="tc" aria-hidden="true">00:00:00:00</span><span>Talent · Management</span></div>
   <div class="frame">
-    <figure class="hs"><img src="${hd(t.s)}" alt="${esc(t.n)}, headshot" loading="${i<2?"eager":"lazy"}"></figure>
+    <figure class="hs">${headshot(t)}</figure>
     <div class="prof">
       <div class="pg"><p class="mono kick">${esc(t.d)} · ${esc(t.b)}</p>
-      <h2 class="title">${esc(t.n)}</h2>
+      <h2 class="title" tabindex="-1">${esc(t.n)}</h2>
       <p class="pbio">${esc(t.bio)}</p></div>
       <div class="pg"><dl class="facts">${facts(t).map(([a,b])=>`<div><dt class="mono">${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
       <div class="sel">${sel(t).map(([y,ti,r,p])=>`<div><span class="mono y">${esc(y)||"&nbsp;"}</span><span class="t">${esc(ti)}</span><span class="r">${esc(r)}${r&&p?" · ":""}${esc(p)}</span></div>`).join("")}</div>
@@ -244,27 +269,49 @@ $("#scenes").innerHTML=T.map((t,i)=>`<section class="scene" id="s-${t.s}" data-i
   </div>
 </section>`).join("");
 
-/* running timecode in the live scene */
-let live=null,t0=0;
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  if(e.isIntersecting&&e.intersectionRatio>.55){if(live&&live!==e.target)live.classList.remove("live");live=e.target;live.classList.add("live");t0=performance.now()}
-  else if(e.target===live&&e.intersectionRatio<.3){live.classList.remove("live");live=null}
-}),{threshold:[0,.3,.55,.8]});
-document.querySelectorAll(".scene").forEach(s=>io.observe(s));
-function tick(now){
-  if(live){const f=Math.floor((now-t0)/1000*24),ff=f%24,sec=Math.floor(f/24),i=+live.dataset.i;
-    live.querySelector(".tc").textContent=`${pad(1+i)}:${pad(Math.floor(sec/60)%60)}:${pad(sec%60)}:${pad(ff)}`}
-  requestAnimationFrame(tick);
+/* Update the timecode only for the most visible one-sheet, including tall phone layouts. */
+let live=null,t0=0,timer=null;
+function timecode(){
+  if(!live)return;
+  const f=Math.floor((performance.now()-t0)/1000*24),ff=f%24,sec=Math.floor(f/24),i=+live.dataset.i;
+  live.querySelector(".tc").textContent=`${pad(1+i)}:${pad(Math.floor(sec/60)%60)}:${pad(sec%60)}:${pad(ff)}`;
 }
-requestAnimationFrame(tick);
+function syncClock(){
+  clearInterval(timer);
+  timer=null;
+  if(live&&!document.hidden&&!motion.matches&&$("#roll").hidden){
+    timecode();
+    timer=setInterval(timecode,1000/24);
+  }
+}
+const scenes=[...document.querySelectorAll(".scene")];
+const io=new IntersectionObserver(()=>{
+  let best=null,area=0;
+  scenes.forEach(scene=>{
+    const rect=scene.getBoundingClientRect();
+    const overlap=Math.min(innerHeight,rect.bottom)-Math.max(0,rect.top);
+    if(overlap>area){area=overlap;best=scene}
+  });
+  const next=area>=innerHeight*.25?best:null;
+  if(next===live)return;
+  if(live)live.classList.remove("live");
+  live=next;
+  if(live){live.classList.add("live");t0=performance.now()}
+  syncClock();
+},{threshold:[0,.1,.25,.5,.75,1]});
+scenes.forEach(scene=>io.observe(scene));
+document.addEventListener("visibilitychange",syncClock);
+motion.addEventListener("change",syncClock);
 
 /* credits roll */
-const roll=$("#roll");let cur=-1,opener=null;
+const roll=$("#roll");let cur=-1,previousOverflow="";
+const background=[document.querySelector("header"),document.querySelector("main"),document.querySelector("footer")];
 function rows(list){return list.map(([y,t,r,p])=>`<div class="cr"><div class="t">${esc(t)}${y?`<small>${esc(y)}</small>`:""}</div><div class="r">${esc(r)||"&nbsp;"}${p?`<small>${esc(p)}</small>`:""}</div></div>`).join("")}
-function openRoll(i,from){
-  cur=i;opener=from||opener;const t=T[i];let k=0;const I=()=>`style="--i:${k++}"`;
+function openRoll(i){
+  const firstOpen=roll.hidden;
+  cur=i;const t=T[i];let k=0;const I=()=>`style="--i:${k++}"`;
   $("#rbg").style.backgroundImage=`url(${fr(t.s)})`;
-  $("#rside").innerHTML=`<img src="${hd(t.s)}" alt="${esc(t.n)}, headshot"><div><div class="title">${esc(t.n)}</div><p class="mono">${esc(t.d)}</p><p class="mono">${esc(t.b)}</p></div>`;
+  $("#rside").innerHTML=`${headshot(t,"eager")}<div><div class="title" id="rollName">${esc(t.n)}</div><p class="mono">${esc(t.d)}</p><p class="mono">${esc(t.b)}</p></div>`;
   $("#rlist").innerHTML=
     `<h3 ${I()}>About</h3><p class="bio" ${I()}>${esc(t.bio)}</p>`+
     t.cr.map(([h,l])=>`<h3 ${I()}>${esc(h)}</h3><div ${I()}>${rows(l)}</div>`).join("")+
@@ -272,23 +319,68 @@ function openRoll(i,from){
     `<h3 ${I()}>Details</h3><div ${I()}>${t.spec.map(([a,b])=>`<div class="spec"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join("")}<div class="spec"><span>Management</span><span>Sans Secret</span></div></div>`+
     (t.reels.length?`<h3 ${I()}>Reels</h3><div ${I()}>${t.reels.map(([l,u])=>`<div class="spec"><span>${esc(l)}</span><span><a href="${u}" target="_blank" rel="noopener">Watch ↗</a></span></div>`).join("")}</div>`:"")+
     `<div class="rnav" ${I()}><button id="rp">← ${esc(T[(i+T.length-1)%T.length].n.split(" ")[0])}</button><a href="mailto:agent@sanssecret.agency?subject=${encodeURIComponent("Enquiry: "+t.n)}">Enquire</a><button id="rn">${esc(T[(i+1)%T.length].n.split(" ")[0])} →</button></div>`;
-  roll.hidden=false;roll.classList.remove("on");roll.scrollTop=0;void roll.offsetWidth;roll.classList.add("on");
-  document.body.style.overflow="hidden";$("#rclose").focus({preventScroll:true});
+  if(firstOpen)previousOverflow=document.body.style.overflow;
+  roll.hidden=false;
+  background.forEach(element=>element.inert=true);
+  roll.classList.remove("on");roll.scrollTop=0;void roll.offsetWidth;roll.classList.add("on");
+  document.body.style.overflow="hidden";
+  syncClock();
+  $("#rclose").focus({preventScroll:true});
   $("#rp").onclick=()=>openRoll((i+T.length-1)%T.length);$("#rn").onclick=()=>openRoll((i+1)%T.length);
 }
 function closeRoll(){
-  roll.hidden=true;document.body.style.overflow="";
+  if(roll.hidden)return;
+  roll.hidden=true;roll.classList.remove("on");
+  background.forEach(element=>element.inert=false);
+  document.body.style.overflow=previousOverflow;
+  syncClock();
   const sc=document.getElementById("s-"+T[cur].s);sc.scrollIntoView({behavior:"auto"});
   sc.querySelector(".roll").focus({preventScroll:true});
 }
-$("#scenes").addEventListener("click",e=>{const b=e.target.closest(".roll");if(b)openRoll(+b.dataset.i,b)});
+$("#scenes").addEventListener("click",e=>{const b=e.target.closest(".roll");if(b)openRoll(+b.dataset.i)});
 $("#rclose").onclick=closeRoll;
-addEventListener("keydown",e=>{if(!roll.hidden){if(e.key==="Escape")closeRoll();if(e.key==="ArrowRight")openRoll((cur+1)%T.length);if(e.key==="ArrowLeft")openRoll((cur+T.length-1)%T.length)}});
-/* Deep link from the old profile addresses: t=slug opens that one-sheet. Also sent by the Readymag page. */
-function deep(str){const t=new URLSearchParams(String(str||"").replace(/^[#?]/,"")).get("t");const el=t&&document.getElementById("s-"+t);
-  if(el){document.documentElement.style.scrollSnapType="none";setTimeout(()=>{el.scrollIntoView({behavior:"auto"});document.documentElement.style.scrollSnapType=""},300);if(location.hash)history.replaceState(null,"",location.pathname+location.search)}}
-deep(location.hash);
-addEventListener("message",e=>{if(e.source===parent&&e.data&&e.data.ss==="deep")deep(e.data.hash)});
+addEventListener("keydown",e=>{
+  if(roll.hidden || e.defaultPrevented)return;
+  if(e.key==="Escape"){e.preventDefault();closeRoll();return}
+  if(e.key==="Tab"){
+    const items=[...roll.querySelectorAll("button:not([disabled]),a[href]")];
+    const first=items[0],last=items[items.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+    return;
+  }
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  if(e.key==="ArrowRight"){e.preventDefault();openRoll((cur+1)%T.length)}
+  if(e.key==="ArrowLeft"){e.preventDefault();openRoll((cur+T.length-1)%T.length)}
+});
+/* Old profile addresses forward a t=slug value from the Readymag parent. */
+const trustedParents=new Set(["https://sanssecret.agency","https://www.sanssecret.agency","https://my.readymag.com","https://readymag.com","https://readymag.website"]);
+let deepRequest=0;
+function deep(value){
+  const slug=new URLSearchParams(String(value||"").replace(/^[#?]/,"")).get("t");
+  const scene=slug&&document.getElementById("s-"+slug);
+  if(!scene)return false;
+  const request=++deepRequest;
+  const align=()=>{
+    if(request!==deepRequest)return;
+    document.documentElement.style.scrollSnapType="none";
+    requestAnimationFrame(()=>{
+      if(request===deepRequest)scene.scrollIntoView({block:"start",behavior:"instant"});
+      requestAnimationFrame(()=>document.documentElement.style.scrollSnapType="");
+    });
+  };
+  align();
+  if(document.readyState!=="complete")addEventListener("load",align,{once:true});
+  if(document.fonts)document.fonts.ready.then(align);
+  return true;
+}
+// Do not realign a deep link after a visitor begins interacting with the page.
+for(const type of ["pointerdown","wheel","touchstart","keydown"])addEventListener(type,()=>{deepRequest++},{passive:true});
+if(!deep(location.hash))deep(location.search);
+addEventListener("hashchange",()=>deep(location.hash));
+addEventListener("message",e=>{
+  if(e.source===parent&&trustedParents.has(e.origin)&&e.data&&e.data.ss==="deep")deep(e.data.hash);
+});
 }
 </script>
 </body>
