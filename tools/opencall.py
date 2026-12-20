@@ -134,8 +134,18 @@ T = {
 def block(code, c):
     e = lambda s: html.escape(s, quote=False)
     hidden = "" if code == "en" else " hidden"
-    steps = "".join(f'<li><span class="mono">0{i+1}</span><span>{e(s)}</span></li>' for i, s in enumerate(c["steps"]))
-    digs = "".join(f'<figure class="frame"><img src="{RM}{d}.jpg" width="1365" height="2048" loading="lazy" alt="{e(c["caps"][i])}"><figcaption class="mono"><span>0{i+1}</span><span>{e(c["caps"][i])}</span></figcaption></figure>' for i, d in enumerate(DIG))
+    # Match the card-back order in the brand kit: head, three-quarter, profile, full length.
+    order = (0, 3, 1, 2)
+    steps = "".join(
+        f'<li><span class="mono">0{position}</span><span>{e(c["steps"][i])}</span></li>'
+        for position, i in enumerate(order, 1)
+    )
+    digs = "".join(
+        f'<figure class="frame"><img src="{RM}{DIG[i]}.jpg" width="1365" height="2048" '
+        f'loading="lazy" decoding="async" alt="{e(c["caps"][i])}">'
+        f'<figcaption class="mono"><span>0{position}</span><span>{e(c["caps"][i])}</span></figcaption></figure>'
+        for position, i in enumerate(order, 1)
+    )
     cats = "".join(f'<li><span class="mono">0{i+1}</span><span><b>{e(a)}</b>{e(b)}</span></li>' for i, (a, b) in enumerate(c["cats"]))
     qs = "".join(f'<li><span class="mono">0{i+1}</span><span>{e(q)}</span></li>' for i, q in enumerate(c["qs"]))
     return f'''<div class="lang" lang="{code}" dir="{c["dir"]}" data-lang="{code}"{hidden}>
@@ -153,7 +163,7 @@ def block(code, c):
 <section class="sec">
   <div class="rh mono"><span>{e(c["dig_h"])}</span><span>02 / 04</span></div>
   <div class="split"><h2 class="wide">{e(c["dig_h"])}</h2><div class="body"><p class="big">{e(c["dig"])}</p><ol class="steps">{steps}</ol><p class="soft">{e(c["dig_note"])}</p></div></div>
-  <div class="back" style="margin-top:clamp(1.75rem,4vw,3rem)"><div class="bh"><img src="assets/wordmark-ink.png" alt="Sans Secret"><span class="mono">{e(c["dig_h"])}</span></div><div class="grid4">{digs}</div><div class="foot mono"><span>{e(c["example"])}</span></div></div>
+  <div class="back" style="margin-top:clamp(1.75rem,4vw,3rem)"><div class="bh"><img src="assets/wordmark-ink.png" width="1200" height="136" alt="Sans Secret"><span class="mono">{e(c["dig_h"])}</span></div><div class="grid4">{digs}</div><div class="foot mono"><span>{e(c["example"])}</span></div></div>
 </section>
 <section class="sec">
   <div class="rh mono"><span>{e(c["det_h"])}</span><span>03 / 04</span></div>
@@ -176,20 +186,48 @@ def block(code, c):
 </section>
 </div>'''
 
+LANG_NAMES = {"en": "English", "es": "Español", "fr": "Français", "ar": "العربية"}
 langs_ui = '<div class="langs" role="group" aria-label="Language">' + "".join(
-    f'<button type="button" data-l="{k}" lang="{k}" aria-pressed="{str(k=="en").lower()}">{k.upper()}</button>' for k in T) + '</div>'
+    f'<button type="button" data-l="{k}" lang="{k}" aria-label="{LANG_NAMES[k]}" '
+    f'aria-pressed="{str(k=="en").lower()}">{k.upper()}</button>' for k in T
+) + '</div>'
 script = """<script>
-(()=>{const ui=document.getElementById("langs-ui");
-document.querySelectorAll(".langs-slot").forEach(s=>s.appendChild(ui.content.cloneNode(true)));
-const set=l=>{document.querySelectorAll(".lang").forEach(b=>b.hidden=b.dataset.lang!==l);
-document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));
-try{localStorage.setItem("ss-lang",l)}catch(_){}};
-document.addEventListener("click",e=>{const b=e.target.closest(".langs button");if(b)set(b.dataset.l)});
-let l="en";try{l=localStorage.getItem("ss-lang")||""}catch(_){}
-if(!l){const n=(navigator.language||"en").slice(0,2);l=["es","fr","ar"].includes(n)?n:"en"}
-set(l)})();
-</script>
-<style>[lang=ar],[lang=ar] .wide,[lang=ar] .pull{font-family:"IBM Plex Sans Arabic",var(--g)}[lang=ar] .head h1{font-size:clamp(2.5rem,9vw,9rem);line-height:1.1}</style>"""
+(() => {
+  const template = document.getElementById("langs-ui");
+  const panels = new Map(Array.from(document.querySelectorAll(".lang"), panel => [panel.dataset.lang, panel]));
+  const labels = { en: "Language", es: "Idioma", fr: "Langue", ar: "اللغة" };
+  panels.forEach((panel, lang) => {
+    const slot = panel.querySelector(".langs-slot");
+    slot.appendChild(template.content.cloneNode(true));
+    slot.querySelector(".langs").setAttribute("aria-label", labels[lang]);
+  });
+
+  function selectLanguage(lang, moveFocus = false) {
+    if (!panels.has(lang)) lang = "en";
+    const selected = panels.get(lang);
+    panels.forEach((panel, key) => {
+      panel.hidden = key !== lang;
+      panel.querySelectorAll(".langs button").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.l === lang));
+      });
+    });
+    document.documentElement.lang = lang;
+    document.documentElement.dir = selected.dir;
+    document.title = "Sans Secret · " + selected.querySelector("h1").textContent;
+    if (moveFocus) selected.querySelector('[data-l="' + lang + '"]').focus({ preventScroll: true });
+    try { localStorage.setItem("ss-lang", lang); } catch (_) {}
+  }
+
+  document.addEventListener("click", event => {
+    const button = event.target.closest(".langs button");
+    if (button) selectLanguage(button.dataset.l, true);
+  });
+  let saved = "";
+  try { saved = localStorage.getItem("ss-lang"); } catch (_) {}
+  const preferred = (navigator.language || "en").slice(0, 2).toLowerCase();
+  selectLanguage(panels.has(saved) ? saved : panels.has(preferred) ? preferred : "en");
+})();
+</script>"""
 out = f'<template id="langs-ui">{langs_ui}</template>\n' + "\n".join(block(k, v) for k, v in T.items()) + "\n" + script
 open(os.path.join(ROOT, "tools", "pages", "open-call.html"), "w", encoding="utf-8").write(out)
 print("wrote tools/pages/open-call.html")
