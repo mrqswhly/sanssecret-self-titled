@@ -118,7 +118,7 @@ body[data-view=board] .views button[aria-pressed=true]{background:var(--ink);col
   </div>
   <div class="count">
     <button class="arr" id="prev" aria-label="Previous">←</button>
-    <span class="mono" id="cnum">01 / 16</span>
+    <span class="mono" id="cnum">01 / 17</span>
     <span class="name nm" id="cname" aria-live="polite">Imane</span>
     <button class="arr" id="next" aria-label="Next">→</button>
   </div>
@@ -152,7 +152,7 @@ body[data-view=board] .views button[aria-pressed=true]{background:var(--ink);col
 <section id="board" aria-label="Roster, board view" hidden>
   <div class="bhead">
     <h2 class="name">Board</h2>
-    <p class="mono" id="bmeta">16 people · Digitals updated Dec 2026</p>
+    <p class="mono" id="bmeta">17 people · Current selection Dec 2026</p>
   </div>
   <div class="grid" id="grid"></div>
 </section>
@@ -314,6 +314,7 @@ const D=[
 ["camille-boulch","Camille","Boulch","Women","Paris, France",[["Height","170","5′7″"],["Bust","78","30½"],["Waist","62","24½"],["Hips","95","37½"],["Shoes","EU 38",""]],"Hair brown"],
 ["hatime-rhaffari","Hatime","Rhaffari","Men","Azrou, Morocco",[["Height","186","6′1″"],["Shoes","EU 42",""]],"Hair black curls · Eyes brown"],
 ["lashea-hill","Lashea","Hill","Women","Las Vegas, NV",[["Height","175","5′9″"],["Bust","86","34"],["Waist","69","27"],["Hips","97","38"],["Shoes","US 9",""]],"Hair black · Eyes brown"],
+["aubri-ebony","Aubri","Ebony Williams","Women","United States",[["Bust","81","32"],["Dress","US 2–4",""],["Shoes","US 7",""]],"Eyes brown"],
 ["claudia-gascon-hevia","Claudia","Gascon Hevia","Women","London, UK",[["Height","169","5′6½″"],["Bust","91","36"],["Waist","66","26"],["Hips","89","35"],["Shoes","EU 39",""]],"Hair light brown · Eyes hazel"]
 ].map(([s,f,l,b,c,m,x,side])=>({s,f,l,b,c,m,x,side}));
 const BY=Object.fromEntries(D.map(d=>[d.s,d]));
@@ -350,7 +351,7 @@ D.forEach((d,i)=>{
 
 /* state */
 let filter="all", list=D.slice(), view="field";
-let W,H,cw,R,P,d0,step=2*Math.PI/16,mobile,cardShift;
+let W,H,cw,R,P,d0,step=2*Math.PI/D.length,mobile,cardShift;
 let s=0,v=0,snapTo=null,drag=null,hover=null,openS=null,cur=-1;
 let motionPaused=RM,fieldVisible=true,scheduled=false,closing=false;
 const motionBtn=$("#motionBtn");
@@ -639,7 +640,7 @@ function boardHTML(){
         <span class="ov mono">${d.m.map(([l,c,n])=>`<span class="ov-row"><span>${l}</span><span>${esc(c)}${n?" · "+esc(n):""}</span></span>`).join("")}</span>
         ${SL.has(d.s)?pencil(i+3):""}</span>
       <span class="name nm">${esc(d.f)}</span>
-      <span class="mono sub">${esc(d.c)} · ${esc(d.m[0][1])} cm</span>
+      <span class="mono sub">${esc(d.c)}${d.m[0]?.[0]==="Height"?" · "+esc(d.m[0][1])+" cm":""}</span>
     </button>
     <button class="add" aria-pressed="${SL.has(d.s)}" aria-label="Shortlist ${esc(d.f)}">${SL.has(d.s)?"Marked":"Shortlist +"}</button>
   </div>`).join("");
@@ -685,15 +686,15 @@ const focus=$("#focus"),fc=$("#fc"),flip=$("#flip");
 let deg=0,srcEl=null,turnTimer=null,swapTimer=null,closeTimer=null;
 function fill(slug){
   const d=BY[slug],isPortfolio=slug==="victoire-maurell";
-  const lab=isPortfolio?["Portrait","Editorial","Portrait","Full length"]:["Close-up","Three quarter",d.side?"Side":"Profile","Full length"];
+  const lab=slug==="aubri-ebony"?["Close-up","Three quarter","Profile","Full length · side"]:isPortfolio?["Portrait","Editorial","Portrait","Full length"]:["Close-up","Three quarter",d.side?"Side":"Profile","Full length"];
   focus.setAttribute("aria-label",`${d.f} ${d.l}, model card`);
   $("#ff").innerHTML=`<img src="${img(slug,"front")}" alt="${esc(d.f)} ${esc(d.l)}"><span class="tg mono"><span>Self-Titled</span><span>SS27</span></span><span class="name nm">${esc(d.f)}</span>`;
   const hasIn=d.m.some(m=>m[2]);
-  $("#fb").innerHTML=`<div class="bh mono"><img src="assets/wordmark-ink.png" alt="Sans Secret"><span>${isPortfolio?"Portfolio references":"Digitals · updated Dec 2026"}</span></div>
+  $("#fb").innerHTML=`<div class="bh mono"><img src="assets/wordmark-ink.png" alt="Sans Secret"><span>${slug==="aubri-ebony"?"Digitals · Jul 2026":isPortfolio?"Portfolio references":"Digitals · updated Dec 2026"}</span></div>
     <div><div class="name bn">${esc(d.f)}</div><div class="mono bsub">${esc(d.f)} ${esc(d.l)} · ${esc(d.c)} · ${esc(d.b)}</div></div>
     <div class="dg">${[1,2,3,4].map((n,i)=>`<figure><img src="${img(slug,"d"+n)}" alt="${esc(d.f)}, ${lab[i]}${isPortfolio?"":" digital"}"><figcaption>${lab[i]}</figcaption></figure>`).join("")}</div>
     <div class="ms" style="--n:${Math.max(3,d.m.length)}">${d.m.map(([l,c,n])=>`<div><span class="l">${l}</span><span class="v">${esc(c)}</span><span class="i">${esc(n)||"&nbsp;"}</span></div>`).join("")}
-      <div class="hx"><span>${esc(d.x)}</span><span>${hasIn?"cm / in":"cm"}</span></div></div>`;
+      <div class="hx"><span>${esc(d.x)}</span>${slug==="aubri-ebony"?'<a style="color:var(--ink);text-decoration:underline" href="assets/aubri-ebony-book.pdf" target="_blank" rel="noopener">View book ↗</a>':""}<span>${hasIn?"cm / in":"cm"}</span></div></div>`;
   $("#fc").querySelector(".pencil")?.remove();
   if(SL.has(slug))fc.insertAdjacentHTML("beforeend",pencil(D.indexOf(d)+7));
   const on=SL.has(slug);$("#sBtn").setAttribute("aria-pressed",on);$("#sBtn").textContent=on?"Marked":"Shortlist +";
