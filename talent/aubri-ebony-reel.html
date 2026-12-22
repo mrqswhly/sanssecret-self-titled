@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>Aubri Ebony Williams · Showreel · Sans Secret</title>
+<link rel="canonical" href="https://sanssecret.agency/talent/?t=aubri-ebony">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#efece6;background:#0b0b0b;font:1rem Archivo,Arial,sans-serif}
+main{width:min(94%,74rem,max(40rem,128vh));margin:auto;padding:1.5rem 0 2rem}
+header,footer,.title{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+header,footer,.label,span{font:500 .78rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.045em}
+header{padding-bottom:1.2rem;border-bottom:1px solid #494741}
+header img{display:block;width:8rem}
+a{color:inherit;text-underline-offset:.2rem}
+.title{padding:1.2rem 0}
+h1{font-size:clamp(1.7rem,4vw,3rem);line-height:1;letter-spacing:-.05em;margin:0;font-weight:800}
+.label,footer{color:#b9b7b2}
+video{display:block;background:black;aspect-ratio:16/9;width:100%;height:auto;object-fit:contain}
+nav{display:grid;grid-template-columns:repeat(4,1fr);margin:1rem 0 1.5rem;gap:.7rem}
+button{text-align:left;font:600 1rem Archivo,sans-serif;color:inherit;cursor:pointer;background:none;border:0;border-top:2px solid #494741;padding:.8rem 0;line-height:1.25}
+button:hover,button[aria-current]{border-color:#c9444e}button[aria-current] span{color:#efece6}
+span{display:block;margin-bottom:.3rem;color:#b9b7b2}
+:focus-visible{outline:2px solid #efece6;outline-offset:4px}
+footer{border-top:1px solid #494741;padding-top:1.2rem;line-height:1.6}
+@media(max-width:680px){nav{grid-template-columns:repeat(2,1fr)}main{width:91%}.title{gap:.65rem}header img{width:6.5rem}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="https://sanssecret.agency/"><img src="../assets/wordmark-paper.png" alt="Sans Secret"></a><a href="https://sanssecret.agency/talent/?t=aubri-ebony">Actor profile ↗</a></header>
+<div class="title"><h1>Aubri Ebony Williams</h1><div class="label">Showreel &nbsp; / &nbsp; 00:59</div></div>
+<video controls playsinline preload="metadata" poster="aubri-ebony-frame.jpg" aria-label="Aubri Ebony Williams acting showreel">
+<source src="aubri-ebony-reel.mp4" type="video/mp4">
+<track kind="captions" label="English" srclang="en" src="aubri-ebony-reel.vtt">
+<a href="aubri-ebony-reel.mp4">Watch showreel</a>
+</video>
+<nav aria-label="Play a scene">
+<button data-start="0"><span>00:00</span>The Chi</button>
+<button data-start="7.8"><span>00:08</span>Beyond the Gates</button>
+<button data-start="19.6"><span>00:20</span>Enlighten</button>
+<button data-start="45.7"><span>00:46</span>The Night Before</button>
+</nav>
+<footer><div>English captions &nbsp; / &nbsp; Strong language</div><a href="mailto:agent@sanssecret.agency?subject=Aubri%20Ebony%20Williams">agent@sanssecret.agency</a></footer>
+</main>
+<script>
+const film=document.querySelector("video"), cues=[...document.querySelectorAll("button[data-start]")];
+function update(){
+ const active=cues.filter(btn=>Number(btn.dataset.start)<=film.currentTime).pop();
+ for(const btn of cues)if(btn===active)btn.setAttribute("aria-current","true");else btn.removeAttribute("aria-current");
+}
+for(const btn of cues)btn.onclick=()=>{film.currentTime=Number(btn.dataset.start);film.play().catch(()=>film.focus())};
+film.ontimeupdate=update;
+update();
+</script>
+</body>
+</html>
