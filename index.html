@@ -320,7 +320,7 @@ const D=[
 const BY=Object.fromEntries(D.map(d=>[d.s,d]));
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const img=(s,k)=>`assets/${s}-${k}.jpg`;
+const img=(s,k)=>`assets/${s}-${k}.jpg${s==="victoire-maurell"?"?v=2":""}`;
 const pad=n=>String(n).padStart(2,"0");
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -686,7 +686,7 @@ const focus=$("#focus"),fc=$("#fc"),flip=$("#flip");
 let deg=0,srcEl=null,turnTimer=null,swapTimer=null,closeTimer=null;
 function fill(slug){
   const d=BY[slug],isPortfolio=slug==="victoire-maurell";
-  const lab=slug==="aubri-ebony"?["Close-up","Three quarter","Profile","Full length · side"]:isPortfolio?["Portrait","Editorial","Portrait","Full length"]:["Close-up","Three quarter",d.side?"Side":"Profile","Full length"];
+  const lab=slug==="aubri-ebony"?["Close-up","Three quarter","Profile","Full length · side"]:isPortfolio?["Portrait","Close-up","Three quarter","Full length"]:["Close-up","Three quarter",d.side?"Side":"Profile","Full length"];
   focus.setAttribute("aria-label",`${d.f} ${d.l}, model card`);
   $("#ff").innerHTML=`<img src="${img(slug,"front")}" alt="${esc(d.f)} ${esc(d.l)}"><span class="tg mono"><span>Self-Titled</span><span>SS27</span></span><span class="name nm">${esc(d.f)}</span>`;
   const hasIn=d.m.some(m=>m[2]);
