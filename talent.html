@@ -43,9 +43,19 @@ a{color:inherit}
 
 <style>
 #cast{position:relative;min-height:100svh;display:grid;align-content:end;padding:clamp(5rem,13vh,7.5rem) var(--gut) clamp(1.25rem,5vh,3.5rem);scroll-snap-align:start;overflow:hidden;background:#000}
-#castBg{position:absolute;inset:-2%;background-size:cover;background-position:center 30%;opacity:0;transform:scale(1.06);transition:opacity .7s ease,transform 2.4s cubic-bezier(.2,.6,.2,1)}
-#cast.peek #castBg{opacity:.72;transform:scale(1)}
-#cast::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 68% 42%,transparent 0,rgba(0,0,0,.25) 45%,rgba(0,0,0,.8) 78%,#000 100%),linear-gradient(90deg,rgba(0,0,0,.72) 0,rgba(0,0,0,.35) 38%,transparent 62%),linear-gradient(180deg,rgba(0,0,0,.6) 0,transparent 22%,transparent 70%,rgba(0,0,0,.75) 100%)}
+#castBg{
+  position:absolute;inset:5rem 0 0 auto;margin:auto 0;width:58%;height:auto;max-height:calc(100% - 5rem);
+  object-fit:contain;object-position:right center;
+  mask-image:linear-gradient(90deg,transparent,#000 24%),linear-gradient(180deg,transparent,#000 6%,#000 92%,transparent);
+  mask-composite:intersect;
+  opacity:0;transition:opacity .45s ease;
+}
+#castBg.stage{width:43%;right:3%;object-position:center;mask-image:none}
+#cast.peek #castBg{opacity:1}
+.intro p,.bill .mono{transition:opacity .3s ease}
+#cast.peek .intro p,#cast.peek .bill .mono{opacity:0}
+#cast.peek .bill li,#cast.peek .bill{border-color:transparent}
+#cast::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#000 0,rgba(0,0,0,.78) 35%,rgba(0,0,0,.1) 54%,transparent 59%),linear-gradient(180deg,#000 0,transparent 20%,transparent 80%,#000 100%)}
 #cast>*:not(#castBg){position:relative;z-index:1}
 .intro{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2.5rem;margin-bottom:clamp(1rem,4vh,3rem)}
 .intro p{margin:0;max-width:32.5rem;font-size:clamp(1.062rem,1.5vw,1.312rem);line-height:1.4;color:#dcd9d2}
@@ -54,13 +64,13 @@ a{color:inherit}
 .bill li{border-bottom:1px solid #2a2927}
 .bill button{width:100%;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:clamp(0.25rem,1.1vh,0.9rem) 0;text-align:left;transition:padding .3s,color .3s;color:#cfccc5;text-shadow:0 2px 30px rgba(0,0,0,.55)}
 .bill button:hover,.bill button:focus-visible{color:#fff;padding-left:0.875rem}
-.bill .title{font-size:clamp(1.625rem,min(5vw,6.3vh),9rem)}
+.bill .title{font-size:clamp(1.625rem,min(3.9vw,6.3vh),9rem);font-stretch:95%}
 .bill .mono{color:#b3b0a9;flex:none;text-align:right;text-shadow:0 1px 10px #000,0 0 2px #000}
 @media(max-width:700px){#cast{padding-top:7rem}.bill .mono{display:none}}
 </style>
 <main>
 <section id="cast" aria-labelledby="castH">
-  <div id="castBg" aria-hidden="true"></div>
+  <img id="castBg" alt="" aria-hidden="true" decoding="async">
   <div class="intro">
     <div><h1 class="mono" id="castH">Talent · Management</h1></div>
     <p>Actors, performers and movement artists under management, across film, television, stage and live work. The list stays short on purpose: Talent is capped at ten. Every scene rolls its own credits.</p>
@@ -157,7 +167,7 @@ footer .mono{color:var(--smoke)}
 <script>
 {
 const T=[
-{s:"francisco-patricio",n:"Francisco Patricio",d:"Dancer · Choreographer · Movement director",b:"Paris",pos:"50% 62%",
+{s:"francisco-patricio",n:"Francisco Patricio",d:"Dancer · Choreographer · Movement director",b:"Paris",
  bio:"Portuguese dancer and choreographer, formerly a company dancer with Ballett Theater Basel and Ballet National de Marseille. Freelance since 2023.",
  spec:[["Languages","Portuguese (native), English, French"],["Nationality","Portuguese"],["Height","170 cm · 5′7″"]],
  cr:[["Selected 2026",[["","Harry Styles, “Dance No More”","Dancer","Music video · choreography Ryan Heffington · dir. Colin Solal Cardo"],["","Milano Cortina 2026 Olympic Winter Games","Dancer","Opening ceremony · San Siro, Milan · creative direction Marco Balich"]]],
@@ -165,28 +175,28 @@ const T=[
      ["Repertoire",[["","Sharon Eyal","Salt Womb",""],["","Alexander Ekman","Cow",""],["","Johan Inger","Bliss",""],["","Marcos Morau","Forest Fires",""],["","Emio Greco & Pieter C. Scholten","Boléro · Le Corps du Ballet · Non Solo Medea",""]]],
      ["Choreography",[["2024","Just Breathe…","Choreographer","Kayzer Ballet"],["2024","For Those Who Wonder","Choreographer","Braswell Arts Center"],["2023","If You Ever Need Me…","Choreographer","Dance Basel"],["2022–24","Through Your Eyes","Choreographer","Theaterplatz Basel · Future Dance Festival NY · Swiss Offspring"]]]],
  tr:["École Supérieure de Danse de Marseille, 2016–17","Ballettschule Theater Basel, 2015–16","National Conservatory Dance School, Lisbon, 2012–15","Prix de Lausanne"],reels:[]},
-{s:"alexandra-laliberte",n:"Alexandra Laliberte",d:"Actor · Producer · Writer",b:"New York · Mexico City · Málaga",pos:"50% 20%",
+{s:"alexandra-laliberte",n:"Alexandra Laliberte",d:"Actor · Producer · Writer",b:"New York · Mexico City · Málaga",
  bio:"Norwegian-American actor, producer and writer, trained at the American Academy of Dramatic Arts. Founder of Salon De Artistas.",
  spec:[["Languages","English, Norwegian, Spanish"],["Accents","British, French, German, Russian, Scandinavian, Spanish (Spain)"],["Skills","Producing, writing, comedy, hosting, voiceover, ballet, contemporary, jazz, tap, hip hop, Muay Thai, boxing, saxophone"]],
  cr:[["Film",[["","The Dark Room","",""]]],["Television",[["","The Deuce","","HBO"]]]],
  tr:["American Academy of Dramatic Arts","BSc Biomedical Sciences, University of Sussex"],
  reels:[["Dramatic reel","https://vimeo.com/1101902194"],["Comedic reel","https://vimeo.com/1101905328"],["Dance reel","https://vimeo.com/1037240214"]]},
-{s:"alfredo-guenzani",n:"Alfredo Guenzani",d:"Actor · Creative director",b:"New York",pos:"50% 30%",
+{s:"alfredo-guenzani",n:"Alfredo Guenzani",d:"Actor · Creative director",b:"New York",
  bio:"Italian-born actor, creative director, musician and producer.",
  spec:[["Languages","English, Italian, French, Spanish"],["Skills","Drums and percussion, music production, hosting, stage combat, boxing, fencing, dance (ballet, jazz, tango, tap)"],["Union","SAG-AFTRA eligible"]],
  cr:[["Television",[["","American Horror Stories, “Tapeworm”","Pele","FX / Hulu"]]]],tr:[],reels:[]},
-{s:"arnold-harper-ii",n:"Arnold Harper II",d:"Actor · Vocalist · Performer",b:"New York City",pos:"40% 0%",
+{s:"arnold-harper-ii",n:"Arnold Harper II",d:"Actor · Vocalist · Performer",b:"New York City",
  bio:"Baltimore-born, New York-based actor, singer and stylist whose work connects performance with a distinctive visual point of view.",
  spec:[["Union","AEA"],["Disciplines","Musical theatre, concert, styling"]],
  cr:[["Stage",[["","Waitress","Cal · understudy Joe","North Shore Music Theatre"],["","The Color Purple","Buster / Grady / Ensemble","Denver Center for the Performing Arts"],["","Ain’t Misbehavin’","Company","Barrington Stage Company"],["","Five Guys Named Moe","Eat Moe","Playhouse on Park"]]],
      ["Concert & audio",[["2024","54 Sings Silk Sonic","Concert appearance","54 Below"],["2021","The Color Purple Audio Experience","Ensemble","A Benefit for Black Womxn"],["2019","Bridging the Gap","“Dare You to Move / Beautiful City”","54 Below"]]]],tr:[],reels:[]},
-{s:"aubri-ebony",n:"Aubri Ebony Williams",d:"Actor · Model",b:"United States",pos:"50% 30%",
+{s:"aubri-ebony",n:"Aubri Ebony Williams",d:"Actor · Model",b:"United States",
  bio:"Aubri Ebony Williams plays Ariyanna Wood in the CBS drama Beyond the Gates. She also stars in D. Diary, which she wrote, produced and co-directed.",
  spec:[["Languages","English"],["Nationality","American"],["Skills","Writing, producing, directing"]],
  cr:[["Television",[["2026","Beyond the Gates","Ariyanna Wood","CBS"],["","The Chi","Harmony","Paramount"]]],
      ["Film",[["2024","D. Diary","Ebony","Tubi"],["2025","Tyler Perry’s Finding Joy","",""],["2024","A Missed Connection","",""],["","Enlighten","Luna","Dir. Keith Daniels"]]]],
  tr:[],reels:[["Showreel","talent/aubri-ebony-reel.html"]]},
-{s:"christian-peterson",n:"Christian Peterson",d:"Actor",b:"London · Oxford · New York",pos:"50% 24%",
+{s:"christian-peterson",n:"Christian Peterson",d:"Actor",b:"London · Oxford · New York",
  bio:"German-born actor trained at the British American Drama Academy in Oxford and the Michael Chekhov School in New York. Led two features for director Cody Knotts.",
  spec:[["Languages","English, German"],["Accents","British RP, Cockney, South East England, Scottish, Irish, American Southern, New York, New England, Californian, German, French, Russian / East European"],["Skills","Baritone; voiceover and dubbing; drums; violin; ballroom, swing, waltz; American football, baseball, basketball, skiing, swimming, weight training"],["Eligible to work","US, UK, EU"]],
  cr:[["Film",[["2027","Behind a Mask","Edward Coventry","Eternity Box Films / Amazon Prime Video · dir. Cody Knotts"],["2026","The Blithedale Romance","Hollingsworth (Lead)","Eternity Box Films / Amazon Prime · dir. Cody Knotts"],["2023","Wieland","Theodore Wieland (Lead)","C&V Films / Amazon Prime · dir. Cody Knotts"],["2023","Indiana Jones and the Dial of Destiny","Nazi Sentry","Lucasfilm / Paramount · dir. James Mangold"]]],
@@ -195,13 +205,13 @@ const T=[
      ["Theatre",[["2024–26","Kindness: A Legacy of the Holocaust","Multiple roles","Voices of the Holocaust · UK tour · dir. Cate Hollis"]]],
      ["Commercial",[["2025","Sleep Awake, “Past Your Bedtime” trailer","Gareth Jones","Blumhouse / Dialect Inc"],["2023","FanDuel","Jogger","Drool Productions · dir. Freddie Powell"]]]],
  tr:["British American Drama Academy, Oxford (with Yale School of Drama)","Michael Chekhov School, New York","BA Hons English Literature and Journalism, University of Bridgeport"],reels:[["Reel","https://vimeo.com/1087848286"]]},
-{s:"kabir-tarake",n:"Kabir Tarake",d:"Actor",b:"Netherlands · London",pos:"50% 30%",
+{s:"kabir-tarake",n:"Kabir Tarake",d:"Actor",b:"Netherlands · London",
  bio:"Afghan-born Dutch actor trained in theatre and screen, with a range that runs from romantic lead to political rebel.",
  spec:[["Languages","Dutch, English, Pashto, Dari, Farsi, Hindi, Urdu"],["Skills","Hip hop dance, boxing, calisthenics, football, weight training"],["Licences","Car, motorcycle"]],
  cr:[["Television",[["2025","The Golden Hour (Het Gouden Uur)","Omar","NL Film · dir. Lourens Blok"]]],["Voice",[["2026","Rebel (Gelukszoeker)","Junior","BNNVARA · dir. Loek Hennipman"]]],["Web series",[["2024","Koolhoven Presenteert","Bardo","dir. David-Jan Bronsgeest, David Kleijwegt"]]],["Commercial",[["2023","KFC","Main Customer","Chuck Studios Amsterdam · dir. Niels la Croix"]]],
      ["Theatre",[["2022","Psycho Girlfriend","Seth","Lab 111, Amsterdam"],["2022","The Dead Guy","Freddy","Lab 111, Amsterdam"],["2021","Actress","Mike","Wonderhouse Boutique, Amsterdam"],["2021","The Miser (De Vrek)","Valère","De Nederlandse Acteursschool"],["2021","The Talented Ones","Luke","Lab 111, Amsterdam"],["2020","Swimming with Sharks","Guy","Lab 111, Amsterdam"]]]],
  tr:["Mulholland Academy, Professional One-Year Acting Program, 2019–20","De Nederlandse Acteursschool, 2018–19","Postcastelijn, Kemna Training, 2015–16","Media College Amsterdam, 2012–14"],reels:[["Demo reel","https://www.youtube.com/watch?v=9iYau4KGYKk"]]},
-{s:"kevin-black",n:"Kevin Black",d:"Actor · Writer · Model",b:"Atlanta",pos:"50% 32%",
+{s:"kevin-black",n:"Kevin Black",d:"Actor · Writer · Model",b:"Atlanta",
  bio:"Actor, writer, director and plus-size model, working in English and Spanish. Founded Matusalem Pictures in 2022.",
  spec:[["Languages","English, Spanish"],["Skills","Writing, directing"]],
  cr:[["Film",[["2023","Just My Type","Bar Patron","dir. Jill Melody"]]],["Television",[["2022","Toxic Shock","NV","dir. Meg Poveromo"]]],
@@ -215,7 +225,7 @@ const refreshed=new Set([
   "arnold-harper-ii","christian-peterson","kabir-tarake"
 ]);
 const hd=s=>`talent/${s}-head.jpg${refreshed.has(s)?"?v=3":""}`;
-const fr=s=>refreshed.has(s)?hd(s):`talent/${s}-frame.jpg`;
+const fr=s=>`talent/${s}-frame.jpg${s==="francisco-patricio"?"":"?v=4"}`;
 const pad=n=>String(n).padStart(2,"0");
 const motion=matchMedia("(prefers-reduced-motion: reduce)");
 const sizes={
@@ -236,8 +246,8 @@ const cast=$("#cast"),bg=$("#castBg"),bill=$("#bill");
 function preview(button){
   if(!button || motion.matches)return;
   const t=T[button.dataset.i];
-  bg.style.backgroundImage=`url(${fr(t.s)})`;
-  bg.style.backgroundPosition=`center ${t.pos.split(" ")[1]}`;
+  bg.classList.toggle("stage",t.s==="arnold-harper-ii");
+  bg.src=fr(t.s);
   cast.classList.add("peek");
 }
 bill.addEventListener("pointerover",e=>preview(e.target.closest("button")));
