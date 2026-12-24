@@ -320,7 +320,15 @@ const D=[
 const BY=Object.fromEntries(D.map(d=>[d.s,d]));
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const img=(s,k)=>`assets/${s}-${k}.jpg${s==="victoire-maurell"?"?v=2":""}`;
+const refreshed=new Set([
+  "aya-rifky-d3","claudia-gascon-hevia-d3","ericka-taylor-d1","ericka-taylor-d2",
+  "saad-nassir-d2","saad-nassir-d4","hatime-rhaffari-front","hatime-rhaffari-d4"
+]);
+const img=(s,k)=>{
+  const key=s+"-"+k;
+  const version=refreshed.has(key)?"?v=3":s==="victoire-maurell"?"?v=2":"";
+  return `assets/${key}.jpg${version}`;
+};
 const pad=n=>String(n).padStart(2,"0");
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -684,15 +692,29 @@ $("#home").onclick=e=>{e.preventDefault();setFilter("all");setView("field")};
 /* focus card */
 const focus=$("#focus"),fc=$("#fc"),flip=$("#flip");
 let deg=0,srcEl=null,turnTimer=null,swapTimer=null,closeTimer=null;
+const cardViews={
+  "aya-rifky":["Close-up","Side angle","Full length","In motion"],
+  "claudia-gascon-hevia":["Close-up","Profile","Full length","Back view"],
+  "ericka-taylor":["Close-up","Waist up","Side angle","Full length"],
+  "saad-nassir":["Close-up","Waist up","Side angle","Full length"],
+  "lashea-hill":["Close-up","Three quarter","Profile","Mid length"],
+  "yassir-marhrani":["Close-up","Waist up","Profile","Full length"],
+  "stephen-bedard":["Close-up","Waist up","Side angle","Full length"],
+  "edgar-barrios":["Close-up","Waist up","Side angle","Full length"],
+  "camille-boulch":["Close-up","Three quarter","Full length · side","Full length"],
+  "victoire-maurell":["Portrait","Close-up","Three quarter","Full length"],
+  "aubri-ebony":["Close-up","Three quarter","Profile","Full length · side"]
+};
 function fill(slug){
   const d=BY[slug],isPortfolio=slug==="victoire-maurell";
-  const lab=slug==="aubri-ebony"?["Close-up","Three quarter","Profile","Full length · side"]:isPortfolio?["Portrait","Close-up","Three quarter","Full length"]:["Close-up","Three quarter",d.side?"Side":"Profile","Full length"];
+  const lab=cardViews[slug]||["Close-up","Three quarter",d.side?"Side":"Profile","Full length"];
+  const order=slug==="aya-rifky"||slug==="claudia-gascon-hevia"?[1,2,4,3]:[1,2,3,4];
   focus.setAttribute("aria-label",`${d.f} ${d.l}, model card`);
   $("#ff").innerHTML=`<img src="${img(slug,"front")}" alt="${esc(d.f)} ${esc(d.l)}"><span class="tg mono"><span>Self-Titled</span><span>SS27</span></span><span class="name nm">${esc(d.f)}</span>`;
   const hasIn=d.m.some(m=>m[2]);
-  $("#fb").innerHTML=`<div class="bh mono"><img src="assets/wordmark-ink.png" alt="Sans Secret"><span>${slug==="aubri-ebony"?"Digitals · Jul 2026":isPortfolio?"Portfolio references":"Digitals · updated Dec 2026"}</span></div>
+  $("#fb").innerHTML=`<div class="bh mono"><img src="assets/wordmark-ink.png" alt="Sans Secret"><span>${slug==="aya-rifky"?"Digitals · Video still":slug==="aubri-ebony"?"Digitals · Jul 2026":isPortfolio?"Portfolio references":"Digitals · updated Dec 2026"}</span></div>
     <div><div class="name bn">${esc(d.f)}</div><div class="mono bsub">${esc(d.f)} ${esc(d.l)} · ${esc(d.c)} · ${esc(d.b)}</div></div>
-    <div class="dg">${[1,2,3,4].map((n,i)=>`<figure><img src="${img(slug,"d"+n)}" alt="${esc(d.f)}, ${lab[i]}${isPortfolio?"":" digital"}"><figcaption>${lab[i]}</figcaption></figure>`).join("")}</div>
+    <div class="dg">${order.map((n,i)=>`<figure><img src="${img(slug,"d"+n)}" alt="${esc(d.f)}, ${lab[i]}${isPortfolio?"":slug==="aya-rifky"&&n===3?" · runway video still":" digital"}"><figcaption>${lab[i]}</figcaption></figure>`).join("")}</div>
     <div class="ms" style="--n:${Math.max(3,d.m.length)}">${d.m.map(([l,c,n])=>`<div><span class="l">${l}</span><span class="v">${esc(c)}</span><span class="i">${esc(n)||"&nbsp;"}</span></div>`).join("")}
       <div class="hx"><span>${esc(d.x)}</span>${slug==="aubri-ebony"?'<a style="color:var(--ink);text-decoration:underline" href="assets/aubri-ebony-book.pdf" target="_blank" rel="noopener">View book ↗</a>':""}<span>${hasIn?"cm / in":"cm"}</span></div></div>`;
   $("#fc").querySelector(".pencil")?.remove();
