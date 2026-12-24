@@ -206,25 +206,24 @@ const T=[
  spec:[["Languages","English, Spanish"],["Skills","Writing, directing"]],
  cr:[["Film",[["2023","Just My Type","Bar Patron","dir. Jill Melody"]]],["Television",[["2022","Toxic Shock","NV","dir. Meg Poveromo"]]],
      ["Short film",[["2023","Flowers for Autumn","Hunter","dir. Kevin Black"],["2023","Uncle Tito","Uncle Tito","dir. Maria Benjumea"],["2023","Coin Toss","Jerry Negron","dir. Kevin Pirela"],["2022","Caught in Love","Ernesto","dir. Kevin Black"],["2021","Sour Apple Bath Bombs","Ronald","dir. Meg Poveromo"],["2021","Roommates","Winter’s Sub","dir. Meg Poveromo"]]],
-     ["Directing",[["2023","Wolfie","Director","Short film"],["2020","Santa’s Christmas Storybook","Director","Musical theatre"]]]],tr:[],reels:[]},
-{s:"victor-joel-ortiz",n:"Victor Joel Ortiz",d:"Actor",b:"New York",pos:"50% 32%",
- bio:"New York actor with recurring roles on Madam Secretary and All My Children. On film he has worked with Barry Levinson and Barry Sonnenfeld, and led Blood Ties, a Best Picture nominee at the Madrid International Film Festival.",
- spec:[["Languages","English, Spanish"],["Accents","Russian, British, Irish, Scottish, Australian, Puerto Rican, Spanish (Spain), American Southern, New York, Boston"],["Skills","Kung fu, stage combat, stunt falls, scuba, skiing, snowboarding, horseback riding, guitar"],["Union","SAG-AFTRA"]],
- cr:[["Television",[["","Madam Secretary","Recurring","CBS · dir. F. Alcala, C. Brändström"],["","All My Children","Recurring","ABC · dir. Casey Childs"],["","Homeland","Co-Star","Showtime · dir. Jim McKay"],["","The Blacklist","Co-Star","NBC · dir. David Knoller"],["","Blindspot","Co-Star","NBC · dir. John Kretchmer"],["","Person of Interest","Co-Star","CBS · dir. Chris Fisher"],["","Power","Co-Star","Starz · dir. Frederic Berthe"],["","Unbreakable Kimmy Schmidt","Co-Star","Netflix"],["","Instinct","Co-Star","CBS · dir. Steve Shill"],["","Forever","Co-Star","ABC · dir. Michael Watkins"],["","Tommy","Co-Star","CBS · dir. Christine Moore"],["","Allegiance","Co-Star","NBC · dir. George Nolfi"],["","Believe","Co-Star","NBC · dir. Bart Freundlich"],["","Taxi Brooklyn","Co-Star","NBC · dir. Frederic Berthe"]]],
-     ["Film",[["","The Wizard of Lies","Principal","dir. Barry Levinson"],["","Men in Black 3","Principal","dir. Barry Sonnenfeld"],["","Blood Ties","Lead","dir. Robert Kornhiser · Madrid IFF 2014 Best Picture nominee"],["","The Field","Supporting","dir. Wayne Brusseau"],["","Jackie Doesn’t Want to Get Married","Supporting","dir. Ashley M. Hoban"],["","In The Dark","Supporting","dir. Bettina Bilger"],["","In Plain Sight","Supporting","dir. Alexis Perkins"],["","Post-It","Gus","dir. Steven Wilsey"]]]],
- tr:["Meisner Technique, Fred Kareman, Carnegie Hall","Advanced Scene Study, Mimi Lieber and John Carroll Lynch, Manhattan Theatre Club","Shakespeare, Dan Sullivan, Manhattan Theatre Club","Master classes with Kathleen Turner and Judith Light","Advanced Scene Study and Acting for Film, Terry Schreiber Studio","Freeing the Natural Voice, The Linklater Center","Theatre, Florida International University"],reels:[]}
+     ["Directing",[["2023","Wolfie","Director","Short film"],["2020","Santa’s Christmas Storybook","Director","Musical theatre"]]]],tr:[],reels:[]}
 ];
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fr=s=>`talent/${s}-frame.jpg`, hd=s=>`talent/${s}-head.jpg`;
+const refreshed=new Set([
+  "francisco-patricio","alexandra-laliberte","alfredo-guenzani",
+  "arnold-harper-ii","christian-peterson","kabir-tarake"
+]);
+const hd=s=>`talent/${s}-head.jpg${refreshed.has(s)?"?v=3":""}`;
+const fr=s=>refreshed.has(s)?hd(s):`talent/${s}-frame.jpg`;
 const pad=n=>String(n).padStart(2,"0");
 const motion=matchMedia("(prefers-reduced-motion: reduce)");
 const sizes={
-  "francisco-patricio":[733,1100],"alexandra-laliberte":[733,1100],
-  "alfredo-guenzani":[800,1000],"arnold-harper-ii":[800,1066],
+  "francisco-patricio":[999, 1500],"alexandra-laliberte":[999, 1500],
+  "alfredo-guenzani":[1000, 1500],"arnold-harper-ii":[1322, 1500],
   "aubri-ebony":[733,1100],
-  "christian-peterson":[733,1100],"kabir-tarake":[734,1100],
-  "kevin-black":[733,1100],"victor-joel-ortiz":[427,640]
+  "christian-peterson":[1000, 1500],"kabir-tarake":[1202, 1500],
+  "kevin-black":[733,1100]
 };
 function headshot(t,loading="lazy"){
   const [width,height]=sizes[t.s];
