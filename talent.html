@@ -50,6 +50,10 @@ a{color:inherit}
   mask-composite:intersect;
   opacity:0;transition:opacity .45s ease;
 }
+#castBg.dance{width:45%;right:var(--gut);height:calc(100% - 5rem);object-position:center;mask-image:none}
+#cast.dance::after{background:none}
+#cast.peek .bill button:focus-visible{outline:none}
+#cast.peek .bill button:focus-visible .title{outline:2px solid var(--red);outline-offset:4px}
 #castBg.stage{width:43%;right:3%;object-position:center;mask-image:none}
 #cast.peek #castBg{opacity:1}
 .intro p,.bill .mono{transition:opacity .3s ease}
@@ -136,7 +140,7 @@ footer .mono{color:var(--smoke)}
 .rside .title{font-size:clamp(1.75rem,3vw,2.5rem);margin-top:1rem}
 .rside .mono{color:var(--smoke);margin:0.5rem 0 0}
 .rlist>*{opacity:1;transform:none}
-@media (prefers-reduced-motion:no-preference){#roll.on .rlist>*{animation:rollup 1.1s cubic-bezier(.2,.7,.15,1) both;animation-delay:calc(var(--i)*90ms + 150ms)}}
+@media (prefers-reduced-motion:no-preference){#roll.on .rlist>*{animation:rollup 1.1s cubic-bezier(.2,.7,.15,1) both;animation-delay:calc(min(var(--i),8)*90ms + 150ms)}}
 @keyframes rollup{from{opacity:0;transform:translateY(3.75rem)}to{opacity:1;transform:none}}
 #roll.on .rlist:focus-within>*{animation:none}
 .rlist h3{font-family:var(--m);font-weight:400;font-size:0.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--smoke);margin:2.5rem 0 0.75rem;text-align:center}
@@ -170,53 +174,150 @@ const T=[
 {s:"francisco-patricio",n:"Francisco Patricio",d:"Dancer · Choreographer · Movement director",b:"Paris",
  bio:"Portuguese dancer and choreographer, formerly a company dancer with Ballett Theater Basel and Ballet National de Marseille. Freelance since 2023.",
  spec:[["Languages","Portuguese (native), English, French"],["Nationality","Portuguese"],["Height","170 cm · 5′7″"]],
- cr:[["Selected 2026",[["","Harry Styles, “Dance No More”","Dancer","Music video · choreography Ryan Heffington · dir. Colin Solal Cardo"],["","Milano Cortina 2026 Olympic Winter Games","Dancer","Opening ceremony · San Siro, Milan · creative direction Marco Balich"]]],
-     ["Companies",[["2023–","Freelance","Dancer and choreographer",""],["2019–23","Ballett Theater Basel","Company dancer",""],["2016–19","Ballet National de Marseille","Company dancer",""]]],
-     ["Repertoire",[["","Sharon Eyal","Salt Womb",""],["","Alexander Ekman","Cow",""],["","Johan Inger","Bliss",""],["","Marcos Morau","Forest Fires",""],["","Emio Greco & Pieter C. Scholten","Boléro · Le Corps du Ballet · Non Solo Medea",""]]],
-     ["Choreography",[["2024","Just Breathe…","Choreographer","Kayzer Ballet"],["2024","For Those Who Wonder","Choreographer","Braswell Arts Center"],["2023","If You Ever Need Me…","Choreographer","Dance Basel"],["2022–24","Through Your Eyes","Choreographer","Theaterplatz Basel · Future Dance Festival NY · Swiss Offspring"]]]],
- tr:["École Supérieure de Danse de Marseille, 2016–17","Ballettschule Theater Basel, 2015–16","National Conservatory Dance School, Lisbon, 2012–15","Prix de Lausanne"],reels:[]},
+ cr:[["Performance",[
+       ["2026", "Harry Styles, “Dance No More”", "Featured dancer", "Music video · choreography Ryan Heffington · dir. Colin Solal Cardo"],
+       ["2026", "Milano Cortina Olympic Winter Games", "Opening ceremony performer", "San Siro, Milan · creative direction Marco Balich"],
+       ["2025", "XULY.BËT", "Runway performer", "Paris Fashion Week · Spring collection"],
+       ["2024", "Together", "Dancer", "Company Idem · Théâtre Benno Besson"],
+       ["", "Territory", "Dancer", "Company MEK · choreography Muhammed Kaltuk"]]],
+     ["Companies",[
+       ["2023–", "Freelance", "Dancer and choreographer", "Paris and international"],
+       ["2019–23", "Ballett Theater Basel", "Company dancer", "Richard Wherlock"],
+       ["2016–19", "Ballet National de Marseille", "Company dancer", "Emio Greco and Pieter C. Scholten"]]],
+     ["Choreography",[
+       ["2025", "Restlessness of Being", "Choreographer", "Ballet Júnior da Madeira · Funchal"],
+       ["2024", "Just Breathe…", "Choreographer", "Kayzer Ballet"],
+       ["2024", "For Those Who Wonder", "Choreographer", "Braswell Arts Center"],
+       ["2023", "If You Ever Need Me…", "Choreographer", "Dance Basel"],
+       ["2022", "Tell Me", "Choreographer", "Adventskalender Theater Basel"],
+       ["2022–24", "Through Your Eyes", "Choreographer and director", "Theaterplatz Basel · Future Dance Festival NY · Finding Compassion Festival · Swiss Offspring"],
+       ["", "Duality", "Choreographer", "Dançarte, Lisbon"]]],
+     ["Repertoire",[
+       ["", "Salt Womb", "Sharon Eyal", ""],
+       ["", "Cow", "Alexander Ekman", ""],
+       ["", "Mommy, Look!", "Imre and Marne van Opstal", ""],
+       ["", "Unseen / Far Side", "Andonis Foniadakis", ""],
+       ["", "A MEN", "Etay Axelroad", ""],
+       ["", "Imbalance", "Company Idem", ""],
+       ["", "Gloria / Heidi / Tevje", "Richard Wherlock", ""],
+       ["", "Ostinato / Bolero", "Les Oiseaux Sauvages", ""],
+       ["", "Bliss", "Johan Inger", ""],
+       ["", "Forest Fires", "Marcos Morau", ""],
+       ["", "La Fille mal gardée", "Jeroen Verbruggen", ""],
+       ["", "You Move Me Naturally", "Bryan Arias", ""],
+       ["", "C’est toi", "Ed Wubbe", ""],
+       ["", "Boléro / Le Corps du Ballet / Non Solo Medea", "Emio Greco and Pieter C. Scholten", ""]]]],
+ tr:["École Supérieure de Danse de Marseille, 2016–17","Ballettschule Theater Basel, 2015–16","National Conservatory Dance School, Lisbon, 2012–15","Prix de Lausanne"],
+ reels:[]},
 {s:"alexandra-laliberte",n:"Alexandra Laliberte",d:"Actor · Producer · Writer",b:"New York · Mexico City · Málaga",
  bio:"Norwegian-American actor, producer and writer, trained at the American Academy of Dramatic Arts. Founder of Salon De Artistas.",
  spec:[["Languages","English, Norwegian, Spanish"],["Accents","British, French, German, Russian, Scandinavian, Spanish (Spain)"],["Skills","Producing, writing, comedy, hosting, voiceover, ballet, contemporary, jazz, tap, hip hop, Muay Thai, boxing, saxophone"]],
- cr:[["Film",[["","The Dark Room","",""]]],["Television",[["","The Deuce","","HBO"]]]],
- tr:["American Academy of Dramatic Arts","BSc Biomedical Sciences, University of Sussex"],
+ cr:[["Film & television",[
+       ["", "The Dark Room", "Lead", "Short film · dir. Faranak Sahafian"],
+       ["", "The Deuce", "Porn Star", "HBO"],
+       ["", "Winter Beef", "Lead", "Short film · dir. Eleanor Sydelle Bailey"],
+       ["", "The Dr. Oz Show", "Guest", "ABC Studios"],
+       ["", "SOAR Case Studies", "Lead", "Heidi Ecklund Casting"]]],
+     ["Theatre",[
+       ["", "A Life in the Rye", "Sylvia / Jeanne Miller", "dir. Joe Battista"],
+       ["2018", "Dress of Fire", "Hecuba", "13th Street Repertory · dir. Ioan Ardelean"],
+       ["2018", "The Cellar", "Antonio / Nuit D. Vine / Honning", "Dorothy Strelsin Theatre · dir. Peter Rossi"],
+       ["2017", "Women of Paris", "Mata Hari", "New York Theater Festival · dir. Ioan Ardelean"],
+       ["2017", "Dark Sunshine", "Lead", "Kraine Theatre · dir. Frank Bold"],
+       ["", "Fourteen Little Red Huts", "Intergom", "dir. Ioan Ardelean"],
+       ["", "Our Country’s Good", "Dabby / Rev. Johnson", "dir. George Heslin"],
+       ["", "VROOOMMM!", "Legs / Flash / Flossie / Flip", "dir. Rob Heller"],
+       ["", "Vulcanalia", "Lead", "dir. Keith Bulla"]]],
+     ["Academy productions",[
+       ["", "The Importance of Being Earnest", "Cecily", ""],
+       ["", "Julius Caesar", "Brutus", ""],
+       ["", "Uncommon Women and Others", "Muffy", ""],
+       ["", "Detective Story", "Mary", ""],
+       ["", "High Ground Bonaventure", "Mary", ""],
+       ["", "Dog Sees God", "Tricia", ""],
+       ["", "Top Girls", "Marlene", ""],
+       ["", "Face Divided", "Debbie", ""]]]],
+ tr:["American Academy of Dramatic Arts, New York · Associate of Occupational Studies", "BSc Biomedical Sciences, University of Sussex", "International Theatre Dance School, Fuengirola · IDTA", "Voiceover intensive with Paul Liberti", "Film and television acting intensive with Dennis Reid"],
  reels:[["Dramatic reel","https://vimeo.com/1101902194"],["Comedic reel","https://vimeo.com/1101905328"],["Dance reel","https://vimeo.com/1037240214"]]},
 {s:"alfredo-guenzani",n:"Alfredo Guenzani",d:"Actor · Creative director",b:"New York",
  bio:"Italian-born actor, creative director, musician and producer.",
  spec:[["Languages","English, Italian, French, Spanish"],["Skills","Drums and percussion, music production, hosting, stage combat, boxing, fencing, dance (ballet, jazz, tango, tap)"],["Union","SAG-AFTRA eligible"]],
- cr:[["Television",[["","American Horror Stories, “Tapeworm”","Pele","FX / Hulu"]]]],tr:[],reels:[]},
+ cr:[["Television",[
+       ["2023", "American Horror Stories, “Tapeworm”", "Pele", "FX / Hulu · dir. Alexis Martin Woodall"]]],
+     ["Film & television",[
+       ["2014", "Wear", "Alfredo · Supporting", "Alex Mayers and Danny Lane"],
+       ["2011", "Walk Away Renée", "Mr. Salvini · Supporting", "Jonathan Caouette"],
+       ["", "The Vixens", "Italian Reporter", ""],
+       ["", "Otaku", "Alistair · Lead", "Juliet O’Reilly"],
+       ["", "We Kid", "Co-star", "Ruscen Vidilniev"],
+       ["", "A Thing Called Love", "Lead", "Frank Junior"],
+       ["", "Alone in the Dark", "Lead", "Ruscen Vidilniev"],
+       ["", "Faceless", "Co-star", "James Maguire"],
+       ["", "Eye of Horus", "Co-star", "Season 1 · Aki Monster"],
+       ["", "Das Ticks and Das Tocks", "Supporting", "Jonathan Caouette"],
+       ["", "Talon", "Supporting", "Xavier Andrews"],
+       ["", "Giacomo", "Lead", "Tommaso Dall’Osso"],
+       ["", "Please Break My Heart", "Lead", "Yael Azoulay"]]],
+     ["Theatre",[
+       ["", "Hamlet", "Hamlet", "Giorgio Putzolu"],
+       ["", "A Chorus Line", "Zac", "Romina Garzonio"],
+       ["", "Romeo and Juliet", "Friar Lawrence", "Daniele Braiucca"],
+       ["", "Alice in Wonderland", "Mad Hatter", "Daniele Braiucca"],
+       ["", "Peter Pan", "Peter Pan", ""],
+       ["", "Kids on Strike", "Diplomat · Supporting", "Ruscen Vidilniev"],
+       ["", "Visions", "Narc · Supporting", "Robert LoBue"],
+       ["", "Naked Holidays", "Priest / Drummer · Co-star", "Russel Dobular"],
+       ["", "Never Sleep Alone", "Lead Researcher · Supporting", "Roslyn Hart"],
+       ["", "Confidential", "Handler · Co-star", "Alfredo Guenzani"],
+       ["", "The Last Floor", "Frasco · Lead", "Alfredo Guenzani"]]]],
+ tr:["Lee Strasberg Theatre and Film Institute, New York · Two-year acting conservatory", "Acting intensive with Vincent D’Onofrio", "Acting and directing workshop with Silvio Soldini and Alba Rohrwacher", "Quick Theater Company · Three years of acting with Giorgio Putzolu", "Giovanni Pascoli Theater Company · Five years of acting with Daniele Braiucca", "Musicolandia Music School · Drums with Leif Searcy", "Private percussion coaching with Ramiro Scalzi"],
+ reels:[]},
 {s:"arnold-harper-ii",n:"Arnold Harper II",d:"Actor · Vocalist · Performer",b:"New York City",
  bio:"Baltimore-born, New York-based actor, singer and stylist whose work connects performance with a distinctive visual point of view.",
  spec:[["Union","AEA"],["Disciplines","Musical theatre, concert, styling"]],
- cr:[["Stage",[["","Waitress","Cal · understudy Joe","North Shore Music Theatre"],["","The Color Purple","Buster / Grady / Ensemble","Denver Center for the Performing Arts"],["","Ain’t Misbehavin’","Company","Barrington Stage Company"],["","Five Guys Named Moe","Eat Moe","Playhouse on Park"]]],
+ cr:[["Stage",[["2026","Rent","Tom Collins","Flint Repertory Theatre"],["2025","Waitress","Cal · understudy Joe","North Shore Music Theatre"],
+       ["2024","Waitress","Company","The Muny"],["2024","Dreamgirls","Tiny Joe Dixon","McCarter Theatre Center"],
+       ["2023","Dreamgirls","Company","Goodspeed Musicals"],["2023","The Color Purple","Buster / Grady / Ensemble","Denver Center for the Performing Arts"],
+       ["2023","The Full Monty","Marty / Minister / Ensemble · understudy Horse","North Shore Music Theatre"],
+       ["2022","Kinky Boots","Simon Sr. / Ensemble","North Shore Music Theatre"],["2022","Ain’t Misbehavin’","Company","Barrington Stage Company"],["2022","Five Guys Named Moe","Eat Moe","Playhouse on Park"]]],
      ["Concert & audio",[["2024","54 Sings Silk Sonic","Concert appearance","54 Below"],["2021","The Color Purple Audio Experience","Ensemble","A Benefit for Black Womxn"],["2019","Bridging the Gap","“Dare You to Move / Beautiful City”","54 Below"]]]],tr:[],reels:[]},
 {s:"aubri-ebony",n:"Aubri Ebony Williams",d:"Actor · Model",b:"United States",
  bio:"Aubri Ebony Williams plays Ariyanna Wood in the CBS drama Beyond the Gates. She also stars in D. Diary, which she wrote, produced and co-directed.",
  spec:[["Languages","English"],["Nationality","American"],["Skills","Writing, producing, directing"]],
- cr:[["Television",[["2026","Beyond the Gates","Ariyanna Wood","CBS"],["","The Chi","Harmony","Paramount"]]],
-     ["Film",[["2024","D. Diary","Ebony","Tubi"],["2025","Tyler Perry’s Finding Joy","",""],["2024","A Missed Connection","",""],["","Enlighten","Luna","Dir. Keith Daniels"]]]],
+ cr:[["Television",[["2026","Beyond the Gates","Ariyanna Wood","CBS"],["","The Chi","Harmony","Paramount+"]]],
+     ["Film",[["2024","D. Diary","Ebony · Writer, producer and co-director","Tubi"],["2025","Tyler Perry’s Finding Joy","Model",""],["2024","A Missed Connection","Lauren","Prime Video"],["2022","Meet the Snows","Naomi","Tubi"],["","Enlighten","Luna","dir. Keith Daniels"]]]],
  tr:[],reels:[["Showreel","talent/aubri-ebony-reel.html"]]},
 {s:"christian-peterson",n:"Christian Peterson",d:"Actor",b:"London · Oxford · New York",
  bio:"German-born actor trained at the British American Drama Academy in Oxford and the Michael Chekhov School in New York. Led two features for director Cody Knotts.",
  spec:[["Languages","English, German"],["Accents","British RP, Cockney, South East England, Scottish, Irish, American Southern, New York, New England, Californian, German, French, Russian / East European"],["Skills","Baritone; voiceover and dubbing; drums; violin; ballroom, swing, waltz; American football, baseball, basketball, skiing, swimming, weight training"],["Eligible to work","US, UK, EU"]],
- cr:[["Film",[["2027","Behind a Mask","Edward Coventry","Eternity Box Films / Amazon Prime Video · dir. Cody Knotts"],["2026","The Blithedale Romance","Hollingsworth (Lead)","Eternity Box Films / Amazon Prime · dir. Cody Knotts"],["2023","Wieland","Theodore Wieland (Lead)","C&V Films / Amazon Prime · dir. Cody Knotts"],["2023","Indiana Jones and the Dial of Destiny","Nazi Sentry","Lucasfilm / Paramount · dir. James Mangold"]]],
-     ["Television",[["2023","Gossip Girl","Waiter","HBO Max · dir. Jane Lynch"],["2021","Shakespeare & Hathaway: Private Investigators","Buyer","BBC · dir. John Maidens"]]],
-     ["Short film",[["2027","The Lucky Ones","Gerhardt","3Laws Entertainment · dir. Matthew Hazandras"],["2026","Wingman","Steven","dir. Lukas Mohl"],["2023","The Two Gambits","Burglar","Picture Point Productions · dir. Matthew Hazandras"],["2021","Napp’d","Miles","dir. Sean Wilcock"],["2020","Dichotomy","Joseph","dir. Lei Zhang"]]],
-     ["Theatre",[["2024–26","Kindness: A Legacy of the Holocaust","Multiple roles","Voices of the Holocaust · UK tour · dir. Cate Hollis"]]],
-     ["Commercial",[["2025","Sleep Awake, “Past Your Bedtime” trailer","Gareth Jones","Blumhouse / Dialect Inc"],["2023","FanDuel","Jogger","Drool Productions · dir. Freddie Powell"]]]],
+ cr:[["Film",[["2027","Behind a Mask","Edward Coventry","Eternity Box Films / Amazon Prime Video · dir. Cody Knotts"],["2026","The Blithedale Romance","Hollingsworth (Lead) · Associate producer","Eternity Box Films / Amazon Prime · dir. Cody Knotts"],["2024","Wieland","Theodore Wieland (Lead)","C&V Films / Amazon Prime · dir. Cody Knotts"],["2023","Indiana Jones and the Dial of Destiny","Nazi Sentry (uncredited)","Lucasfilm / Paramount · dir. James Mangold"],
+       ["2024","IRaH","News Anchor (uncredited)","dir. Sam Bhattacharjee"],["","Go/Don’t Go","Bar Patron","dir. Alex Knapp"]]],
+     ["Television",[["2023","Gossip Girl","Waiter","HBO Max · dir. Jane Lynch"],["2021","Shakespeare & Hathaway: Private Investigators","Buyer","BBC · dir. John Maidens"],["2017","I, Witness","Local Men #1",""]]],
+     ["Short film",[["2027","The Lucky Ones","Gerhardt","3Laws Entertainment · dir. Matthew Hazandras"],["2026","Wingman","Steven","dir. Lukas Mohl"],["2024","The Two Gambits","Burglar","Picture Point Productions · dir. Matthew Hazandras"],["2021","Napp’d","Miles","dir. Sean Wilcock"],["2019","Dichotomy","Joseph Zhang · Writer","dir. Lei Zhang"]]],
+     ["Theatre",[["2024–26","Kindness: A Legacy of the Holocaust","Multiple roles","Voices of the Holocaust · UK tour · dir. Cate Hollis"],
+       ["2021","Much Ado About Nothing","Claudio","Oxford Shakespeare Festival · dir. Michael Speight"],
+       ["2021","Twelfth Night","Feste","Shakin’ The Table Theatre"],["2020","As You Like It","Charles","Oxford, UK"]]],
+     ["Music video",[["2021","Acting Like That","Zombie Friend","Yungblud feat. Machine Gun Kelly"]]],
+     ["Audio",[["2022","This War Is Not Inevitable","Emil Molt / Graf Otto von Lerchenfeld · Contributing writer","Podcast"]]],
+     ["Commercial",[["2025","Sleep Awake, “Past Your Bedtime” trailer","Gareth Jones","Blumhouse / Dialect Inc"],["2023","FanDuel","Jogger","Drool Productions · dir. Freddie Powell"]]],
+     ["In development",[["","Blood Society","Brett","Pre-production"]]]],
  tr:["British American Drama Academy, Oxford (with Yale School of Drama)","Michael Chekhov School, New York","BA Hons English Literature and Journalism, University of Bridgeport"],reels:[["Reel","https://vimeo.com/1087848286"]]},
 {s:"kabir-tarake",n:"Kabir Tarake",d:"Actor",b:"Netherlands · London",
  bio:"Afghan-born Dutch actor trained in theatre and screen, with a range that runs from romantic lead to political rebel.",
  spec:[["Languages","Dutch, English, Pashto, Dari, Farsi, Hindi, Urdu"],["Skills","Hip hop dance, boxing, calisthenics, football, weight training"],["Licences","Car, motorcycle"]],
- cr:[["Television",[["2025","The Golden Hour (Het Gouden Uur)","Omar","NL Film · dir. Lourens Blok"]]],["Voice",[["2026","Rebel (Gelukszoeker)","Junior","BNNVARA · dir. Loek Hennipman"]]],["Web series",[["2024","Koolhoven Presenteert","Bardo","dir. David-Jan Bronsgeest, David Kleijwegt"]]],["Commercial",[["2023","KFC","Main Customer","Chuck Studios Amsterdam · dir. Niels la Croix"]]],
+ cr:[["Television",[["2025","The Golden Hour (Het Gouden Uur)","Omar","NL Film · dir. Lourens Blok"],
+       ["2018","Ik weet wie je bent","Getuige Reconstructie","Episode 1.5"]]],
+     ["Film",[["2018","Speech (Taal is zeg maar echt mijn ding)","Boy","dir. Barbara Bredero"],["2017","Suspect","Alex","dir. Anna van der Heide"]]],["Voice",[["2026","Rebel (Gelukszoeker)","Junior","BNNVARA · dir. Loek Hennipman"]]],["Web series",[["2024","Koolhoven Presenteert","Bardo · Voice","dir. David-Jan Bronsgeest, David Kleijwegt"]]],["Commercial",[["2023","KFC","Main Customer","Chuck Studios Amsterdam · dir. Niels la Croix"]]],
      ["Theatre",[["2022","Psycho Girlfriend","Seth","Lab 111, Amsterdam"],["2022","The Dead Guy","Freddy","Lab 111, Amsterdam"],["2021","Actress","Mike","Wonderhouse Boutique, Amsterdam"],["2021","The Miser (De Vrek)","Valère","De Nederlandse Acteursschool"],["2021","The Talented Ones","Luke","Lab 111, Amsterdam"],["2020","Swimming with Sharks","Guy","Lab 111, Amsterdam"]]]],
  tr:["Mulholland Academy, Professional One-Year Acting Program, 2019–20","De Nederlandse Acteursschool, 2018–19","Postcastelijn, Kemna Training, 2015–16","Media College Amsterdam, 2012–14"],reels:[["Demo reel","https://www.youtube.com/watch?v=9iYau4KGYKk"]]},
 {s:"kevin-black",n:"Kevin Black",d:"Actor · Writer · Model",b:"Atlanta",
  bio:"Actor, writer, director and plus-size model, working in English and Spanish. Founded Matusalem Pictures in 2022.",
  spec:[["Languages","English, Spanish"],["Skills","Writing, directing"]],
- cr:[["Film",[["2023","Just My Type","Bar Patron","dir. Jill Melody"]]],["Television",[["2022","Toxic Shock","NV","dir. Meg Poveromo"]]],
-     ["Short film",[["2023","Flowers for Autumn","Hunter","dir. Kevin Black"],["2023","Uncle Tito","Uncle Tito","dir. Maria Benjumea"],["2023","Coin Toss","Jerry Negron","dir. Kevin Pirela"],["2022","Caught in Love","Ernesto","dir. Kevin Black"],["2021","Sour Apple Bath Bombs","Ronald","dir. Meg Poveromo"],["2021","Roommates","Winter’s Sub","dir. Meg Poveromo"]]],
-     ["Directing",[["2023","Wolfie","Director","Short film"],["2020","Santa’s Christmas Storybook","Director","Musical theatre"]]]],tr:[],reels:[]}
+ cr:[["Film",[["2026","Balloon Twist","Boo Boo · Writer and director","Matusalem Pictures"],["2023","Just My Type","Bar Patron","dir. Jill Melody"]]],["Television",[["2022","Toxic Shock","NV","dir. Meg Poveromo"]]],
+     ["Short film",[["2025","A Very Very Horrible Birthday","Birthday Boy",""],["2023","Flowers for Autumn","Hunter","dir. Kevin Black"],["2023","Uncle Tito","Uncle Tito","dir. Maria Benjumea"],["2023","Coin Toss","Jerry Negron","dir. Kevin Pirela"],["2022","Caught in Love","Ernesto","dir. Kevin Black"],["2021","Sour Apple Bath Bombs","Ronald","dir. Meg Poveromo"],["2021","Roommates","Winter’s Sub","dir. Meg Poveromo"]]],
+     ["Directing & production",[["2023","Wolfie","Director","Short film"],["2022","Grease Forever (Grease 305)","Producer",""],["2020","Santa’s Christmas Storybook","Producer","Musical theatre"]]],
+     ["Hosting",[["","Nickelodeon","Event host",""],["","Univision","Event host",""]]]],
+ tr:["New York Film Academy · Film production","Capital Area School for the Arts · Theatre"],reels:[]}
 ];
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -246,18 +347,21 @@ const cast=$("#cast"),bg=$("#castBg"),bill=$("#bill");
 function preview(button){
   if(!button || motion.matches)return;
   const t=T[button.dataset.i];
+  const dance=t.s==="francisco-patricio";
+  cast.classList.toggle("dance",dance);
+  bg.classList.toggle("dance",dance);
   bg.classList.toggle("stage",t.s==="arnold-harper-ii");
-  bg.src=fr(t.s);
+  if(bg.getAttribute("src")!==fr(t.s))bg.src=fr(t.s);
   cast.classList.add("peek");
 }
 bill.addEventListener("pointerover",e=>preview(e.target.closest("button")));
 bill.addEventListener("focusin",e=>preview(e.target.closest("button")));
 function clearPreview(e){
-  if(!bill.contains(e.relatedTarget))cast.classList.remove("peek");
+  if(!bill.contains(e.relatedTarget))cast.classList.remove("peek","dance");
 }
 bill.addEventListener("pointerout",clearPreview);
 bill.addEventListener("focusout",clearPreview);
-motion.addEventListener("change",()=>{if(motion.matches)cast.classList.remove("peek")});
+motion.addEventListener("change",()=>{if(motion.matches)cast.classList.remove("peek","dance")});
 bill.addEventListener("click",e=>{
   const button=e.target.closest("button");
   if(!button)return;
@@ -269,7 +373,7 @@ bill.addEventListener("click",e=>{
 /* scenes */
 const FACTK=["Union","Languages","Eligible to work","Nationality","Disciplines","Licences"];
 const facts=t=>FACTK.map(k=>t.spec.find(x=>x[0]===k)).filter(Boolean).slice(0,2);
-const sel=t=>t.cr.flatMap(([h,l])=>l).slice(0,3);
+const sel=t=>t.cr.flatMap(([,list])=>list).slice(0,3);
 $("#scenes").innerHTML=T.map((t,i)=>`<section class="scene" id="s-${t.s}" data-i="${i}" aria-label="${esc(t.n)}">
   <div class="top mono"><span>SC ${pad(i+1)} / ${pad(T.length)}</span><span class="tc" aria-hidden="true">00:00:00:00</span><span>Talent · Management</span></div>
   <div class="frame">
